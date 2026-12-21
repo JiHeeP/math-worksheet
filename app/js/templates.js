@@ -19,7 +19,7 @@
 import { gcd, lcm, simplify, josa } from './utils.js';
 import {
   fracD, mixedD, numBlank, textBlank, symBlank, multiBlank,
-  fracBlank, mixedBlank, formulaResultHtml,
+  fracBlank, mixedBlank, formulaResultHtml, sameDenResultHtml,
   relationTableHtml, perimeterTriangleSvg, rectangleSvg,
   triangleSvg, parallelogramSvg, trapezoidSvg, rhombusSvg,
   unitGridSvg, splitDiagramHtml,
@@ -93,18 +93,7 @@ function compactFracProblem({ w1 = 0, n1, d1, w2 = 0, n2, d2, op }) {
   return htmlProblem('frac-row', `${left} <span class="op-txt">${opText}</span> ${right} <span class="eq-txt">=</span> ${formulaResultHtml(num, d1 * d2)}`);
 }
 
-/**
- * 분모 같은 분수 (4-2) 의 한 줄 꼴: 식 = □
- * 단계 풀이 템플릿의 마지막 답과 똑같이 약분하지 않는다 (4학년은 약분 전).
- */
-function sameDenResultHtml(num, d) {
-  const whole = Math.floor(num / d);
-  const remain = num % d;
-  if (remain === 0) return numBlank(whole);
-  if (whole === 0) return fracBlank(remain, d);
-  return mixedBlank(whole, remain, d);
-}
-
+/** 분모 같은 분수 (4-2) 의 한 줄 꼴: 식 = □. 답은 약분하지 않는다 (helpers sameDenResultHtml). */
 function sameDenLine(left, opText, right, answerHtml) {
   return htmlProblem('frac-row', `${left} <span class="op-txt">${opText}</span> ${right} <span class="eq-txt">=</span> ${answerHtml}`);
 }
@@ -526,11 +515,11 @@ function inlineSameFracAddGe1(a, b, d) {
   return s;
 }
 
-/** 1 − (진분수): 1 = d/d 변환 단계 */
-function inline1MinusFrac(n, d) {
+/** 1 − (진분수): 1 = d/d 변환 단계. 4-2 는 약분하지 않고, 5학년 총연습만 reduce=true 로 약분 */
+function inline1MinusFrac(n, d, reduce = false) {
   let s = `1 <span class="op-txt">−</span> ${fracD(n, d)}`;
   s += ` <span class="eq-txt">=</span> ${fracBlank(d, d)} <span class="op-txt">−</span> ${fracD(n, d)}`;
-  s += ` <span class="eq-txt">=</span> ${formulaResultHtml(d - n, d)}`;
+  s += ` <span class="eq-txt">=</span> ${reduce ? formulaResultHtml(d - n, d) : sameDenResultHtml(d - n, d)}`;
   return s;
 }
 
@@ -995,7 +984,7 @@ export const T = {
       const { type } = data;
       if (type === 'addGe1') return T.sameFracAddGe1Step.render(data);
       if (type === 'mixedAddCarry') return T.sameMixedAddCarryStep.render(data);
-      if (type === 'oneMinusFrac') return T.oneMinusFracStep.render(data);
+      if (type === 'oneMinusFrac') return T.oneMinusFracStep.render({ ...data, reduce: true }); // 5학년: 약분
       if (type === 'intMinusFrac') return T.intMinusFracStep.render(data);
       if (type === 'mixedSubBorrow') return T.sameMixedSubBorrowStep.render(data);
       return htmlProblem('frac-row', inlineSameFracOneLine(data));
@@ -1009,7 +998,7 @@ export const T = {
       const { type } = data;
       if (type === 'addGe1') return T.sameFracAddGe1Step.compact(data);
       if (type === 'mixedAddCarry') return T.sameMixedAddCarryStep.compact(data);
-      if (type === 'oneMinusFrac') return T.oneMinusFracStep.compact(data);
+      if (type === 'oneMinusFrac') return T.oneMinusFracStep.compact({ ...data, reduce: true }); // 5학년: 약분
       if (type === 'intMinusFrac') return T.intMinusFracStep.compact(data);
       if (type === 'mixedSubBorrow') return T.sameMixedSubBorrowStep.compact(data);
       return htmlProblem('frac-row', inlineSameFracOneLine(data));
@@ -1019,8 +1008,8 @@ export const T = {
   /** 1 − (진분수) — 1 = d/d 변환 단계 */
   oneMinusFracStep: {
     grid: 'wide', count: 6,
-    compact: ({ n, d }) => sameDenLine('1', '\u2212', fracD(n, d), formulaResultHtml(d - n, d)),
-    render: ({ n, d }) => fracStepProblem(inline1MinusFrac(n, d)),
+    compact: ({ n, d, reduce }) => sameDenLine('1', '\u2212', fracD(n, d), reduce ? formulaResultHtml(d - n, d) : sameDenResultHtml(d - n, d)),
+    render: ({ n, d, reduce }) => fracStepProblem(inline1MinusFrac(n, d, reduce)),
   },
 
   /** (자연수) − (진분수) — 자연수 받아내림 단계 */
