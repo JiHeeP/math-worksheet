@@ -372,8 +372,8 @@ function cloneForReview(sourceEntries, lessonRef, relabel = (label) => label) {
 // ('받아올림 대분수 덧셈 (…)' → '분모 다른 대분수 덧셈 - 받아올림 (…)', 뺄셈 라벨과 같은 꼴로)
 function withDiffDenom(label) {
   if (label.startsWith('분모 다른')) return label;
-  const carry = label.match(/^받아올림 대분수 덧셈 (.+)$/);
-  return carry ? `분모 다른 대분수 덧셈 - 받아올림 ${carry[1]}` : `분모 다른 ${label}`;
+  const carry = label.match(/^받아올림 대분수 덧셈(.*)$/);
+  return carry ? `분모 다른 대분수 덧셈 - 받아올림${carry[1]}` : `분모 다른 ${label}`;
 }
 
 const reviewDiff = cloneForReview(

@@ -93,6 +93,22 @@ function compactFracProblem({ w1 = 0, n1, d1, w2 = 0, n2, d2, op }) {
   return htmlProblem('frac-row', `${left} <span class="op-txt">${opText}</span> ${right} <span class="eq-txt">=</span> ${formulaResultHtml(num, d1 * d2)}`);
 }
 
+/**
+ * 분모 같은 분수 (4-2) 의 한 줄 꼴: 식 = □
+ * 단계 풀이 템플릿의 마지막 답과 똑같이 약분하지 않는다 (4학년은 약분 전).
+ */
+function sameDenResultHtml(num, d) {
+  const whole = Math.floor(num / d);
+  const remain = num % d;
+  if (remain === 0) return numBlank(whole);
+  if (whole === 0) return fracBlank(remain, d);
+  return mixedBlank(whole, remain, d);
+}
+
+function sameDenLine(left, opText, right, answerHtml) {
+  return htmlProblem('frac-row', `${left} <span class="op-txt">${opText}</span> ${right} <span class="eq-txt">=</span> ${answerHtml}`);
+}
+
 function fracStepProblem(stepsHtml, itemClass = '') {
   return htmlProblem('concept-layout', `
     <div class="concept-card">
@@ -963,6 +979,7 @@ export const T = {
   /** 분모 같은 (진분수)+(진분수), 합 ≥ 1 — 가분수→대분수 변환 단계 */
   sameFracAddGe1Step: {
     grid: 'wide', count: 6,
+    compact: ({ a, b, d }) => sameDenLine(fracD(a, d), '+', fracD(b, d), sameDenResultHtml(a + b, d)),
     render: ({ a, b, d }) => fracStepProblem(inlineSameFracAddGe1(a, b, d)),
   },
 
@@ -988,30 +1005,35 @@ export const T = {
   /** 1 − (진분수) — 1 = d/d 변환 단계 */
   oneMinusFracStep: {
     grid: 'wide', count: 6,
+    compact: ({ n, d }) => sameDenLine('1', '\u2212', fracD(n, d), formulaResultHtml(d - n, d)),
     render: ({ n, d }) => fracStepProblem(inline1MinusFrac(n, d)),
   },
 
   /** (자연수) − (진분수) — 자연수 받아내림 단계 */
   intMinusFracStep: {
     grid: 'wide', count: 6,
+    compact: ({ w, n, d }) => sameDenLine(String(w), '\u2212', fracD(n, d), sameDenResultHtml(w * d - n, d)),
     render: ({ w, n, d }) => fracStepProblem(inlineIntMinusFrac(w, n, d)),
   },
 
   /** (자연수) − (대분수) — 자연수 받아내림 단계 */
   intMinusMixedStep: {
     grid: 'wide', count: 6,
+    compact: ({ w, wm, n, d }) => sameDenLine(String(w), '\u2212', mixedD(wm, n, d), sameDenResultHtml(w * d - (wm * d + n), d)),
     render: ({ w, wm, n, d }) => fracStepProblem(inlineIntMinusMixed(w, wm, n, d)),
   },
 
   /** 분모 같은 (대분수)+(대분수), 받아올림 — 자연수·분수 따로 */
   sameMixedAddCarryStep: {
     grid: 'wide', count: 6,
+    compact: ({ w1, n1, w2, n2, d }) => sameDenLine(mixedD(w1, n1, d), '+', mixedD(w2, n2, d), sameDenResultHtml((w1 + w2) * d + n1 + n2, d)),
     render: ({ w1, n1, w2, n2, d }) => fracStepProblemMultiLine(inlineSameMixedAddCarry(w1, n1, w2, n2, d)),
   },
 
   /** 분모 같은 (대분수)−(대분수), 받아내임 — 자연수·분수 따로 */
   sameMixedSubBorrowStep: {
     grid: 'wide', count: 6,
+    compact: ({ w1, n1, w2, n2, d }) => sameDenLine(mixedD(w1, n1, d), '\u2212', mixedD(w2, n2, d), sameDenResultHtml((w1 - w2) * d + n1 - n2, d)),
     render: ({ w1, n1, w2, n2, d }) => fracStepProblemMultiLine(inlineSameMixedSubBorrow(w1, n1, w2, n2, d)),
   },
 
@@ -1140,6 +1162,24 @@ export const T = {
  * 템플릿과 제너레이터를 결합하여 최종 제너레이터 함수를 만든다.
  * 카탈로그 빌더에서 내부적으로 사용.
  */
+/**
+ * 단계 풀이 템플릿 → 단순 계산(식 = □ 한 줄) 템플릿 (2026-12-21)
+ * 같은 문항 생성기로 '계산 과정' 학습지와 짝이 되는 '단순 계산' 학습지를 만든다.
+ * 단계 풀이 템플릿에 compact(data) 가 있어야 한다.
+ *
+ *   학습지('받아올림 대분수 덧셈', simpleCalc(T.mixedImproperStep), genMixedAddCarry, { ... })
+ */
+export function simpleCalc(stepTemplate) {
+  if (!stepTemplate || typeof stepTemplate.compact !== 'function') {
+    throw new Error('simpleCalc: compact(data) 가 있는 단계 풀이 템플릿이 필요함');
+  }
+  return {
+    grid: 'practice', count: 15,
+    compact: stepTemplate.compact,
+    render: stepTemplate.compact,
+  };
+}
+
 export function bindTemplate(template, generator) {
   if (!template) return generator; // 템플릿 없으면 제너레이터 직접 사용
   // problemIndex(문항 번호)도 넘겨 제너레이터가 번호에 따라 유형을 번갈아 낼 수 있게 함
