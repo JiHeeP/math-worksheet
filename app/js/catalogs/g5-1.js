@@ -9,7 +9,7 @@
  */
 
 import { defineUnit, 진단지, 수준진단지, 선수학습, 차시, 학습지, ext, unitRef, sheetRef } from '../catalog.js';
-import { T } from '../templates.js';
+import { T, simpleCalc } from '../templates.js';
 
 import {
   genU1PreAdd2d, genU1PreSub2d, genU1PreMul2d1d, genU1PreDiv2d1d,
@@ -288,55 +288,83 @@ const u5 = defineUnit(GRADE_ID, 'u5', '분수의 덧셈과 뺄셈', [
     학습지('대분수 → 가분수', genU5PreMixedToImproper, { id: 'u5_pre_mixed_to_improper', level: 0, source: sheetRef('g3-2', 'u5_main_mixed_to_improper'), from: 'g3-2' }),
   ]),
   차시('1~2차시 (진분수)+(진분수) 계산하기', { controls: { fractionDifficulty: { stages: [1, 2, 3] } } }, [
-    학습지('분모 다른 진분수의 덧셈 (합이 1 미만)', T.fracLcdStep, genFracAddLt1, {
+    학습지('분모 다른 진분수의 덧셈 (합이 1 미만)', simpleCalc(T.fracLcdStep), genFracAddLt1, {
+      id: 'u5_main_add_simple',
+      prereqs: [unitRef('u4'), unitRef('g4-2', 'u1')],
+    }),
+    학습지('분모 다른 진분수의 덧셈 (합이 1 미만) 계산 과정', T.fracLcdStep, genFracAddLt1, {
       id: 'u5_main_add', level: 1, layout: 'oneCol',
       prereqs: [unitRef('u4'), unitRef('g4-2', 'u1')],
     }),
-    학습지('분모 다른 진분수의 덧셈 (합이 1 이상)', T.fracLcdStep, genFracAddGe1, {
+    학습지('분모 다른 진분수의 덧셈 (합이 1 이상)', simpleCalc(T.fracLcdStep), genFracAddGe1, {
+      id: 'u5_main_add_ge1_simple',
+      prereqs: [sheetRef('u5_main_add')],
+    }),
+    학습지('분모 다른 진분수의 덧셈 (합이 1 이상) 계산 과정', T.fracLcdStep, genFracAddGe1, {
       id: 'u5_main_add_ge1', layout: 'oneCol',
       prereqs: [sheetRef('u5_main_add')],
     }),
   ]),
   차시('3차시 (대분수)+(대분수) 계산하기', { controls: { fractionDifficulty: { stages: [1, 2, 3] } } }, [
-    학습지('대분수 덧셈 (가분수 변환)', T.mixedImproperStep, genMixedAddNoCarry, {
+    학습지('대분수 덧셈', simpleCalc(T.mixedImproperStep), genMixedAddNoCarry, {
+      id: 'u5_main_mixed_add_simple',
+      prereqs: [sheetRef('u5_main_add'), unitRef('g4-2', 'u1'), unitRef('g3-2', 'u5')],
+    }),
+    학습지('대분수 덧셈 계산 과정 1 (가분수 변환)', T.mixedImproperStep, genMixedAddNoCarry, {
       id: 'u5_main_mixed_add_improper', layout: 'oneCol',
       prereqs: [sheetRef('u5_main_add'), unitRef('g4-2', 'u1'), unitRef('g3-2', 'u5')],
     }),
-    학습지('대분수 덧셈 (자연수·분수 따로)', T.mixedSeparateStep, genMixedAddNoCarry, {
+    학습지('대분수 덧셈 계산 과정 2 (자연수·분수 따로)', T.mixedSeparateStep, genMixedAddNoCarry, {
       id: 'u5_main_mixed_add_separate', layout: 'mixedSeparate',
       prereqs: [sheetRef('u5_main_add'), unitRef('g4-2', 'u1')],
     }),
-    학습지('받아올림 대분수 덧셈 (가분수 변환)', T.mixedImproperStep, genMixedAddCarry, {
+    학습지('받아올림 대분수 덧셈', simpleCalc(T.mixedImproperStep), genMixedAddCarry, {
+      id: 'u5_main_mixed_add_carry_simple',
+      prereqs: [sheetRef('u5_main_mixed_add_improper')],
+    }),
+    학습지('받아올림 대분수 덧셈 계산 과정 1 (가분수 변환)', T.mixedImproperStep, genMixedAddCarry, {
       id: 'u5_main_mixed_add_carry_improper', level: 2, layout: 'oneCol',
       prereqs: [sheetRef('u5_main_mixed_add_improper')],
     }),
-    학습지('받아올림 대분수 덧셈 (자연수·분수 따로)', T.mixedSeparateStep, genMixedAddCarry, {
+    학습지('받아올림 대분수 덧셈 계산 과정 2 (자연수·분수 따로)', T.mixedSeparateStep, genMixedAddCarry, {
       id: 'u5_main_mixed_add_carry_separate', layout: 'mixedSeparate',
       prereqs: [sheetRef('u5_main_mixed_add_separate')],
     }),
   ]),
   차시('4차시 (진분수)-(진분수) 계산하기', { controls: { fractionDifficulty: { stages: [1, 2, 3] } } }, [
-    학습지('분모 다른 진분수의 뺄셈', T.fracLcdStep, genFracSub, {
+    학습지('분모 다른 진분수의 뺄셈', simpleCalc(T.fracLcdStep), genFracSub, {
+      id: 'u5_main_sub_simple',
+      prereqs: [sheetRef('u5_main_add'), unitRef('g4-2', 'u1')],
+    }),
+    학습지('분모 다른 진분수의 뺄셈 계산 과정', T.fracLcdStep, genFracSub, {
       id: 'u5_main_sub', level: 1, layout: 'oneCol',
       prereqs: [sheetRef('u5_main_add'), unitRef('g4-2', 'u1')],
     }),
   ]),
   차시('5차시 (대분수)-(대분수) 계산하기(1)', { controls: { fractionDifficulty: { stages: [1, 2, 3] } } }, [
-    학습지('대분수 뺄셈 - 받아내림 없음 (가분수 변환)', T.mixedImproperStep, genMixedSubNoBorrow, {
+    학습지('대분수 뺄셈 - 받아내림 없음', simpleCalc(T.mixedImproperStep), genMixedSubNoBorrow, {
+      id: 'u5_main_mixed_sub_no_borrow_simple',
+      prereqs: [sheetRef('u5_main_sub'), unitRef('g4-2', 'u1')],
+    }),
+    학습지('대분수 뺄셈 - 받아내림 없음 계산 과정 1 (가분수 변환)', T.mixedImproperStep, genMixedSubNoBorrow, {
       id: 'u5_main_mixed_sub_no_borrow_improper', layout: 'oneCol',
       prereqs: [sheetRef('u5_main_sub'), unitRef('g4-2', 'u1')],
     }),
-    학습지('대분수 뺄셈 - 받아내림 없음 (자연수·분수 따로)', T.mixedSeparateStep, genMixedSubNoBorrow, {
+    학습지('대분수 뺄셈 - 받아내림 없음 계산 과정 2 (자연수·분수 따로)', T.mixedSeparateStep, genMixedSubNoBorrow, {
       id: 'u5_main_mixed_sub_no_borrow_separate', layout: 'mixedSeparate',
       prereqs: [sheetRef('u5_main_sub'), unitRef('g4-2', 'u1')],
     }),
   ]),
   차시('6차시 (대분수)-(대분수) 계산하기(2)', { controls: { fractionDifficulty: { stages: [1, 2, 3] } } }, [
-    학습지('대분수 뺄셈 - 받아내림 있음 (가분수 변환)', T.mixedImproperStep, genMixedSubBorrow, {
+    학습지('대분수 뺄셈 - 받아내림 있음', simpleCalc(T.mixedImproperStep), genMixedSubBorrow, {
+      id: 'u5_main_mixed_sub_borrow_simple',
+      prereqs: [sheetRef('u5_main_mixed_sub_no_borrow_improper')],
+    }),
+    학습지('대분수 뺄셈 - 받아내림 있음 계산 과정 1 (가분수 변환)', T.mixedImproperStep, genMixedSubBorrow, {
       id: 'u5_main_mixed_sub_borrow_improper', level: 2, layout: 'oneCol',
       prereqs: [sheetRef('u5_main_mixed_sub_no_borrow_improper')],
     }),
-    학습지('대분수 뺄셈 - 받아내림 있음 (자연수·분수 따로)', T.mixedSeparateStep, genMixedSubBorrow, {
+    학습지('대분수 뺄셈 - 받아내림 있음 계산 과정 2 (자연수·분수 따로)', T.mixedSeparateStep, genMixedSubBorrow, {
       id: 'u5_main_mixed_sub_borrow_separate', layout: 'mixedSeparate',
       prereqs: [sheetRef('u5_main_mixed_sub_no_borrow_separate')],
     }),

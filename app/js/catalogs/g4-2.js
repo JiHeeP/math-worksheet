@@ -9,7 +9,7 @@
  */
 
 import { defineUnit, 차시, 학습지, ext, sheetRef, unitRef } from '../catalog.js';
-import { T } from '../templates.js';
+import { T, simpleCalc } from '../templates.js';
 
 import {
   genG42U1AddLt1, genG42U1AddGe1, genG42U1Sub,
@@ -39,7 +39,11 @@ const u1 = defineUnit(GRADE_ID, 'u1', '분수의 덧셈과 뺄셈', [
     }),
   ]),
   차시('2차시 (진분수)+(진분수), 합이 1 이상 (받아올림)', FRAC_STAGE_4, [
-    학습지('분모 같은 진분수의 덧셈 (합이 1 이상)', T.sameFracAddGe1Step, genG42U1AddGe1, {
+    학습지('분모 같은 진분수의 덧셈 (합이 1 이상)', simpleCalc(T.sameFracAddGe1Step), genG42U1AddGe1, {
+      id: 'u1_main_add_ge1_simple',
+      prereqs: [sheetRef('u1_main_add')],
+    }),
+    학습지('분모 같은 진분수의 덧셈 (합이 1 이상) 계산 과정', T.sameFracAddGe1Step, genG42U1AddGe1, {
       id: 'u1_main_add_ge1', layout: 'oneCol',
       prereqs: [sheetRef('u1_main_add')],
     }),
@@ -51,13 +55,21 @@ const u1 = defineUnit(GRADE_ID, 'u1', '분수의 덧셈과 뺄셈', [
     }),
   ]),
   차시('4차시 1 − (진분수) (받아내림)', FRAC_STAGE_4, [
-    학습지('1 − (진분수)', T.oneMinusFracStep, genG42U11MinusFrac, {
+    학습지('1 − (진분수)', simpleCalc(T.oneMinusFracStep), genG42U11MinusFrac, {
+      id: 'u1_main_one_minus_frac_simple',
+      prereqs: [sheetRef('u1_main_sub')],
+    }),
+    학습지('1 − (진분수) 계산 과정', T.oneMinusFracStep, genG42U11MinusFrac, {
       id: 'u1_main_one_minus_frac', layout: 'oneCol',
       prereqs: [sheetRef('u1_main_sub')],
     }),
   ]),
   차시('5차시 (자연수) − (진분수) (받아내림)', FRAC_STAGE_4, [
-    학습지('(자연수) − (진분수)', T.intMinusFracStep, genG42U1IntMinusFrac, {
+    학습지('(자연수) − (진분수)', simpleCalc(T.intMinusFracStep), genG42U1IntMinusFrac, {
+      id: 'u1_main_int_minus_frac_simple',
+      prereqs: [sheetRef('u1_main_one_minus_frac')],
+    }),
+    학습지('(자연수) − (진분수) 계산 과정', T.intMinusFracStep, genG42U1IntMinusFrac, {
       id: 'u1_main_int_minus_frac', layout: 'oneCol',
       prereqs: [sheetRef('u1_main_one_minus_frac')],
     }),
@@ -75,7 +87,11 @@ const u1 = defineUnit(GRADE_ID, 'u1', '분수의 덧셈과 뺄셈', [
     }),
   ]),
   차시('7차시 분모 같은 (대분수)+(대분수), 받아올림 있음', FRAC_STAGE_4, [
-    학습지('대분수의 덧셈 (받아올림 있음)', T.sameMixedAddCarryStep, genG42U1MixedAddCarry, {
+    학습지('대분수의 덧셈 (받아올림 있음)', simpleCalc(T.sameMixedAddCarryStep), genG42U1MixedAddCarry, {
+      id: 'u1_main_mixed_add_carry_simple',
+      prereqs: [sheetRef('u1_main_mixed_add')],
+    }),
+    학습지('대분수의 덧셈 (받아올림 있음) 계산 과정', T.sameMixedAddCarryStep, genG42U1MixedAddCarry, {
       id: 'u1_main_mixed_add_carry', layout: 'oneCol',
       prereqs: [sheetRef('u1_main_mixed_add')],
     }),
@@ -87,13 +103,21 @@ const u1 = defineUnit(GRADE_ID, 'u1', '분수의 덧셈과 뺄셈', [
     }),
   ]),
   차시('9차시 (자연수) − (대분수) (받아내림)', FRAC_STAGE_4, [
-    학습지('(자연수) − (대분수)', T.intMinusMixedStep, genG42U1IntMinusMixed, {
+    학습지('(자연수) − (대분수)', simpleCalc(T.intMinusMixedStep), genG42U1IntMinusMixed, {
+      id: 'u1_main_int_minus_mixed_simple',
+      prereqs: [sheetRef('u1_main_mixed_sub'), sheetRef('u1_main_int_minus_frac')],
+    }),
+    학습지('(자연수) − (대분수) 계산 과정', T.intMinusMixedStep, genG42U1IntMinusMixed, {
       id: 'u1_main_int_minus_mixed', layout: 'oneCol',
       prereqs: [sheetRef('u1_main_mixed_sub'), sheetRef('u1_main_int_minus_frac')],
     }),
   ]),
   차시('10차시 분모 같은 (대분수)-(대분수), 받아내림 있음', FRAC_STAGE_4, [
-    학습지('대분수의 뺄셈 (받아내림 있음)', T.sameMixedSubBorrowStep, genG42U1MixedSubBorrow, {
+    학습지('대분수의 뺄셈 (받아내림 있음)', simpleCalc(T.sameMixedSubBorrowStep), genG42U1MixedSubBorrow, {
+      id: 'u1_main_mixed_sub_borrow_simple',
+      prereqs: [sheetRef('u1_main_int_minus_mixed')],
+    }),
+    학습지('대분수의 뺄셈 (받아내림 있음) 계산 과정', T.sameMixedSubBorrowStep, genG42U1MixedSubBorrow, {
       id: 'u1_main_mixed_sub_borrow', layout: 'oneCol',
       prereqs: [sheetRef('u1_main_int_minus_mixed')],
     }),

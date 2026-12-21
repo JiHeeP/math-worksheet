@@ -140,6 +140,18 @@ export function formulaResultHtml(num, den) {
   return fracBlank(sn, sd);
 }
 
+/**
+ * 분모 같은 분수 계산의 답 (4학년용): 약분하지 않는다. 약분은 5-1 에서 배운다.
+ *   7/5 → 1 2/5,  6/6 → 1,  2/6 → 2/6
+ */
+export function sameDenResultHtml(num, d) {
+  const whole = Math.floor(num / d);
+  const remain = num % d;
+  if (remain === 0) return numBlank(whole);
+  if (whole === 0) return fracBlank(remain, d);
+  return mixedBlank(whole, remain, d);
+}
+
 /* -- 테이블 헬퍼 -- */
 
 export function relationTableHtml(xLabel, yLabel, xs, ys) {

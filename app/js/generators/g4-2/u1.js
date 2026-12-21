@@ -7,10 +7,11 @@
  * 받아올림/받아내림이 있는 학습지는 데이터 객체를 반환하고
  * catalog 에서 단계별 풀이 템플릿(T.sameMixedAddCarryStep 등)에 바인딩.
  * 단순한 학습지는 htmlProblem 으로 한 줄 직접 렌더링.
+ * 답은 약분하지 않는다 (약분은 5-1 에서 배움, 2026-12-21 사용자 결정).
  */
 
 import { rand, properFracLimitsForStage, mixedWholeForStage } from '../../utils.js';
-import { fracD, mixedD, formulaResultHtml } from '../../helpers.js';
+import { fracD, mixedD, sameDenResultHtml } from '../../helpers.js';
 import { htmlProblem } from '../../templates.js';
 
 const OP_PLUS = '<span class="op-txt">+</span>';
@@ -29,7 +30,7 @@ export function genG42U1AddLt1(ctx = {}) {
   const d = pickD(ctx, 5);
   const a = rand(1, Math.max(1, Math.floor(d / 2)));
   const b = rand(1, Math.max(1, d - a - 1));
-  return htmlProblem('frac-row', `${fracD(a, d)} ${OP_PLUS} ${fracD(b, d)} ${EQ} ${formulaResultHtml(a + b, d)}`);
+  return htmlProblem('frac-row', `${fracD(a, d)} ${OP_PLUS} ${fracD(b, d)} ${EQ} ${sameDenResultHtml(a + b, d)}`);
 }
 
 /* ── 2차시 (진분수)+(진분수), 합이 1 이상 (단계 풀이) ── */
@@ -46,7 +47,7 @@ export function genG42U1Sub(ctx = {}) {
   const d = pickD(ctx, 5);
   const b = rand(1, d - 2);
   const a = rand(b + 1, d - 1);
-  return htmlProblem('frac-row', `${fracD(a, d)} ${OP_MINUS} ${fracD(b, d)} ${EQ} ${formulaResultHtml(a - b, d)}`);
+  return htmlProblem('frac-row', `${fracD(a, d)} ${OP_MINUS} ${fracD(b, d)} ${EQ} ${sameDenResultHtml(a - b, d)}`);
 }
 
 /* ── 4차시 1 - (진분수) (단계 풀이) ── */
@@ -75,7 +76,7 @@ export function genG42U1MixedAddNoCarry(ctx = {}) {
     n1 = rand(1, d - 2); n2 = rand(1, Math.max(1, d - 1 - n1));
     tries++;
   } while (n1 + n2 >= d && tries < 50);
-  return htmlProblem('frac-row', `${mixedD(w1, n1, d)} ${OP_PLUS} ${mixedD(w2, n2, d)} ${EQ} ${formulaResultHtml((w1 + w2) * d + (n1 + n2), d)}`);
+  return htmlProblem('frac-row', `${mixedD(w1, n1, d)} ${OP_PLUS} ${mixedD(w2, n2, d)} ${EQ} ${sameDenResultHtml((w1 + w2) * d + (n1 + n2), d)}`);
 }
 
 /* ── 7차시 분모 같은 (대분수)+(대분수), 받아올림 있음 (단계 풀이) ── */
@@ -100,7 +101,7 @@ export function genG42U1MixedSubFrac(ctx = {}) {
   const b = rand(1, d - 1);
   const num = w * d + wn;
   if (num <= b) return genG42U1MixedSubFrac(ctx);
-  return htmlProblem('frac-row', `${mixedD(w, wn, d)} ${OP_MINUS} ${fracD(b, d)} ${EQ} ${formulaResultHtml(num - b, d)}`);
+  return htmlProblem('frac-row', `${mixedD(w, wn, d)} ${OP_MINUS} ${fracD(b, d)} ${EQ} ${sameDenResultHtml(num - b, d)}`);
 }
 
 /* ── 8차시 분모 같은 (대분수)-(대분수), 받아내림 없음 ── */
@@ -113,7 +114,7 @@ export function genG42U1MixedSubNoBorrow(ctx = {}) {
     n2 = rand(1, d - 2); n1 = rand(n2 + 1, d - 1);
     tries++;
   } while ((n1 <= n2 || w1 <= w2) && tries < 50);
-  return htmlProblem('frac-row', `${mixedD(w1, n1, d)} ${OP_MINUS} ${mixedD(w2, n2, d)} ${EQ} ${formulaResultHtml((w1 - w2) * d + (n1 - n2), d)}`);
+  return htmlProblem('frac-row', `${mixedD(w1, n1, d)} ${OP_MINUS} ${mixedD(w2, n2, d)} ${EQ} ${sameDenResultHtml((w1 - w2) * d + (n1 - n2), d)}`);
 }
 
 /* ── 9차시 (자연수) - (대분수) (단계 풀이) ── */
