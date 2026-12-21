@@ -1002,6 +1002,20 @@ export const T = {
     },
   },
 
+  /** sameFracMixed 의 단순 계산판: 모든 유형을 '식 = □' 한 줄로 (2026-12-21) */
+  sameFracMixedSimple: {
+    grid: 'practice', count: 15,
+    render: (data) => {
+      const { type } = data;
+      if (type === 'addGe1') return T.sameFracAddGe1Step.compact(data);
+      if (type === 'mixedAddCarry') return T.sameMixedAddCarryStep.compact(data);
+      if (type === 'oneMinusFrac') return T.oneMinusFracStep.compact(data);
+      if (type === 'intMinusFrac') return T.intMinusFracStep.compact(data);
+      if (type === 'mixedSubBorrow') return T.sameMixedSubBorrowStep.compact(data);
+      return htmlProblem('frac-row', inlineSameFracOneLine(data));
+    },
+  },
+
   /** 1 − (진분수) — 1 = d/d 변환 단계 */
   oneMinusFracStep: {
     grid: 'wide', count: 6,
