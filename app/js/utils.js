@@ -38,6 +38,8 @@ export const josa = {
   gwaWa: (n) => (numHasBatchim(n) ? '과' : '와'),
   eulReul: (n) => (numHasBatchim(n) ? '을' : '를'),
   ieyo: (n) => (numHasBatchim(n) ? '이에요' : '예요'),
+  // ㄹ 받침(일·칠·팔)은 '로': 2로, 7로, 8로 / 3으로, 6으로, 10으로
+  euroRo: (n) => ([0, 3, 6].includes(Math.abs(Number(n)) % 10) ? '으로' : '로'),
 };
 
 /**

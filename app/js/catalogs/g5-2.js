@@ -35,6 +35,11 @@ import {
 } from '../generators/g5-2/u2.js';
 
 import {
+  genG52U2FocusFracIntGuided, genG52U2FocusFracFracGuided, genG52U2FocusMixedMixedGuided,
+  genG52U2FocusFracIntErrorFix, genG52U2FocusFracFracErrorFix, genG52U2FocusMixedMixedErrorFix,
+} from '../generators/g5-2/u2focus.js';
+
+import {
   genG52U4DecimalTimesInt, genG52U4IntTimesDecimal,
   genG52U4DecimalTimesIntMixedPlaces, genG52U4IntTimesDecimalMixedPlaces,
   genG52U4DecimalTimesDecimalMixedPlaces, genG52U4DecimalTimes10,
@@ -212,6 +217,34 @@ const u2 = defineUnit(GRADE_ID, 'u2', '분수의 곱셈', [
       id: 'u2_main_mixed_times_mixed_model',
       prereqs: FRAC_MUL_PREREQS,
       grid: 'wide', count: 4,
+    }),
+  ]),
+  // 방법을 처음 익히는 학생 = 보기 따라 풀기, 이미 할 줄 아는 학생 = 틀린 풀이 고치기.
+  // 인쇄물에 수준이 드러나지 않도록 이름에는 활동만 쓴다.
+  차시('분수의 곱셈 집중 연습', { controls: { fractionDifficulty: { stages: [1, 2, 3] } } }, [
+    학습지('집중 연습 ① (진분수) × (자연수): 보기 따라 풀기', T.fracFocusGuided, genG52U2FocusFracIntGuided, {
+      id: 'u2_main_focus_frac_int_guided', layout: 'twoCol',
+      prereqs: FRAC_MUL_PREREQS,
+    }),
+    학습지('집중 연습 ① (진분수) × (자연수): 틀린 풀이 고치기', T.fracFocusErrorFix, genG52U2FocusFracIntErrorFix, {
+      id: 'u2_main_focus_frac_int_error_fix', layout: { countMultiple: 2 },
+      prereqs: FRAC_MUL_PREREQS,
+    }),
+    학습지('집중 연습 ② (진분수) × (진분수): 보기 따라 풀기', T.fracFocusGuided, genG52U2FocusFracFracGuided, {
+      id: 'u2_main_focus_frac_frac_guided', layout: 'twoCol',
+      prereqs: FRAC_MUL_PREREQS,
+    }),
+    학습지('집중 연습 ② (진분수) × (진분수): 틀린 풀이 고치기', T.fracFocusErrorFix, genG52U2FocusFracFracErrorFix, {
+      id: 'u2_main_focus_frac_frac_error_fix', layout: { countMultiple: 2 },
+      prereqs: FRAC_MUL_PREREQS,
+    }),
+    학습지('집중 연습 ③ (대분수) × (대분수): 보기 따라 풀기', T.fracFocusGuided, genG52U2FocusMixedMixedGuided, {
+      id: 'u2_main_focus_mixed_mixed_guided', layout: 'twoCol',
+      prereqs: FRAC_MUL_PREREQS,
+    }),
+    학습지('집중 연습 ③ (대분수) × (대분수): 틀린 풀이 고치기', T.fracFocusErrorFix, genG52U2FocusMixedMixedErrorFix, {
+      id: 'u2_main_focus_mixed_mixed_error_fix', layout: { countMultiple: 2 },
+      prereqs: FRAC_MUL_PREREQS,
     }),
   ]),
 ]);
