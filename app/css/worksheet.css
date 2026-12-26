@@ -521,6 +521,33 @@ button:disabled:active { transform: none; }
 
 .dense .horiz-box { margin-top: 8px; font-size: calc(16px * var(--font-scale, 1)); gap: 4px; }
 
+/* 크기가 같은 분수 찾기: 위 = 빈칸 식, 아래 = 보기 상자 */
+.equiv-choice {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(8px * var(--font-scale, 1));
+}
+
+.equiv-choice-main,
+.equiv-choice-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: calc(8px * var(--font-scale, 1));
+}
+
+.equiv-choice-box {
+  gap: calc(4px * var(--font-scale, 1));
+  padding: 4px 8px;
+  border: 1px dashed #999;
+  border-radius: 6px;
+}
+
+.equiv-choice-box .frac-d { font-size: calc(16px * var(--font-scale, 1)); }
+
 /* 자연수 혼합계산 계산 과정: '=' 를 세로로 맞춰 한 줄에 한 단계씩 */
 .mixed-calc-step {
   width: fit-content;

@@ -1,6 +1,6 @@
 'use strict';
 
-import { rand, randChoice, gcd, lcm, lcdFracLimitsForStage, relatedDenominatorPair } from '../../utils.js';
+import { rand, randChoice, shuffled, gcd, lcm, lcdFracLimitsForStage, relatedDenominatorPair } from '../../utils.js';
 import { fracD, mixedD, numBlank, symBlank, fracBlank, mixedBlank } from '../../helpers.js';
 import { htmlProblem } from '../../templates.js';
 
@@ -22,11 +22,34 @@ export function genU4PreImproperToMixedProcess() {
   return htmlProblem('concept-layout', `<div class="concept-card"><div class="concept-answer">${fracD(improper, den)} <span class="eq-txt">=</span> ${mixedBlank(whole, rem, den)}</div><div class="lcd-process-row">${numBlank(improper)} \u00f7 ${numBlank(den)} <span class="eq-txt">=</span> ${numBlank(whole)} \u2026 ${numBlank(rem)}</div></div>`);
 }
 
+/**
+ * 크기가 같은 분수 찾기 — 보기 4개 중 크기가 같은 것은 꼭 1개 (답이 하나로 정해짐).
+ * 틀린 보기는 학생이 자주 하는 실수에서 만든다:
+ *   분자·분모에 같은 수를 더함 / 분모에만 곱함 / 분자나 분모를 1 다르게 곱함
+ */
 export function genU4MainEquivFind() {
-  const den = rand(2, 8), num = rand(1, den - 1), multiplier = rand(2, 4);
-  const g = gcd(Math.abs(num), Math.abs(den));
-  const sn = num / g, sd = den / g;
-  return htmlProblem('frac-row', `${fracD(sn, sd)} <span class="eq-txt">=</span> ${fracBlank(sn * multiplier, sd * multiplier)}`);
+  let n, d;
+  do { d = rand(2, 8); n = rand(1, d - 1); } while (gcd(n, d) !== 1);
+  const m = rand(2, 4);
+  const answer = { n: n * m, d: d * m };
+
+  const choices = [answer];
+  const addWrong = (wrong) => {
+    const proper = wrong.n >= 1 && wrong.n < wrong.d;
+    const sameSize = wrong.n * d === wrong.d * n;
+    const used = choices.some((choice) => choice.n === wrong.n && choice.d === wrong.d);
+    if (proper && !sameSize && !used && choices.length < 4) choices.push(wrong);
+  };
+  addWrong({ n: n + m, d: d + m });
+  shuffled([
+    { n, d: d * m },
+    { n: n * m + 1, d: d * m },
+    { n: n * m - 1, d: d * m },
+    { n: n * m, d: d * m + 1 },
+    { n: n * m, d: d * m - 1 },
+  ]).forEach(addWrong);
+
+  return { n, d, answer, choices: shuffled(choices) };
 }
 
 export function genU4MainEquivMake() {

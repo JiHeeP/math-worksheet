@@ -8,6 +8,16 @@ export function randChoice(items) {
   return items[rand(0, items.length - 1)];
 }
 
+/** 순서를 섞은 새 배열 (원본은 그대로) */
+export function shuffled(items) {
+  const list = [...items];
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = rand(0, i);
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
 export function gcd(a, b) {
   return b === 0 ? Math.abs(a) : gcd(b, a % b);
 }
