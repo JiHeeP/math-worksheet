@@ -1114,6 +1114,15 @@ export const T = {
       htmlProblem('frac-row', `${left} ${symBlank(leftVal > rightVal ? '>' : '<')} ${right}`),
   },
 
+  /** 크기가 같은 분수를 보기에서 찾아 쓰기: 2/3 = □/□, 보기 4개 */
+  equivFracChoice: {
+    grid: 'practice', count: 15,
+    render: ({ n, d, answer, choices }) => htmlProblem('equiv-choice', `
+      <div class="equiv-choice-main">${fracD(n, d)} <span class="eq-txt">=</span> ${fracBlank(answer.n, answer.d)}</div>
+      <div class="equiv-choice-box">${choices.map((choice) => fracD(choice.n, choice.d)).join('')}</div>
+    `),
+  },
+
   /** 분수 변환 (가분수 ↔ 대분수) */
   fracConvert: {
     grid: 'practice', count: 15,

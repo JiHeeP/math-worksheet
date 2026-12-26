@@ -298,7 +298,7 @@ const u4 = defineUnit(GRADE_ID, 'u4', '약분과 통분', [
     학습지('가분수 → 대분수 변환', genU4PreConv, { id: 'u4_pre_conv', level: 0, source: sheetRef('g3-2', 'u5_main_improper_to_mixed') }),
   ]),
   차시('1차시 크기가 같은 분수 알아보기', { grid: 'practice', count: 15 }, [
-    학습지('크기가 같은 분수 찾기', genU4MainEquivFind, {
+    학습지('크기가 같은 분수 찾기', T.equivFracChoice, genU4MainEquivFind, {
       id: 'u4_main_equiv_find',
       prereqs: [unitRef('g3-2', 'u5')],
     }),
