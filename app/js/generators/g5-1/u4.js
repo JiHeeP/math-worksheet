@@ -93,7 +93,7 @@ export function genU4MainCmp(ctx = {}) {
   return htmlProblem('concept-layout', `<div class="concept-card"><div class="concept-answer">${fracD(n1, d1)} ${symBlank(n1 / d1 > n2 / d2 ? '>' : '<')} ${fracD(n2, d2)}</div><div class="lcd-process-row"><span class="lcd-label">통분</span>${fracD(n1, d1)} <span class="eq-txt">=</span> ${fracBlank(cn1, common)}<span class="op-txt">,</span>${fracD(n2, d2)} <span class="eq-txt">=</span> ${fracBlank(cn2, common)}</div></div>`);
 }
 
-// 진단지용: 통분 과정 없이 크기 비교 한 줄만 (분모 다른 두 진분수)
+// 연산 집중(진단지 포함): 통분 과정 없이 크기 비교 한 줄만 (분모 다른 두 진분수)
 export function genU4MainCmpCompact(ctx = {}) {
   const { d1, d2 } = pickLcdPair(ctx);
   let n1, n2, tries = 0;
@@ -128,4 +128,22 @@ export function genU4MainDecCmp() {
     processHtml += `<div class="lcd-process-row"><span class="lcd-label">통분</span> ${fracD(set.n, set.d)} <span class="eq-txt">=</span> ${fracBlank(cn1, common)} <span class="op-txt">,</span> ${fracD(decFrac.n, decFrac.d)} <span class="eq-txt">=</span> ${fracBlank(cn2, common)}</div>`;
   }
   return htmlProblem('concept-layout', `<div class="concept-card"><div class="concept-answer">${fracD(set.n, set.d)} ${symBlank(answer)} <span style="color:#2f3640;">${set.dec}</span></div>${processHtml}</div>`);
+}
+
+/**
+ * 연산 집중: 분수와 소수 크기 비교 한 줄 (바꾸는 과정 없이)
+ * 분모가 10·100 의 약수인 진분수와 소수 한 자리·두 자리 수. 어림으로 바로 답이 나오지 않게
+ * 두 수의 차를 0.2 이하로 둔다. 모두 100배 한 자연수로 비교해 부동소수점 오차가 없다.
+ */
+export function genU4MainDecCmpSimple() {
+  const d = randChoice([2, 4, 5, 10, 20, 25]);
+  let n;
+  do { n = rand(1, d - 1); } while (gcd(n, d) !== 1);
+  const frac100 = (n * 100) / d;
+  const step = rand(1, 2) === 1 ? 10 : 1; // 소수 한 자리 / 두 자리
+  let dec100;
+  do {
+    dec100 = rand(1, 100 / step - 1) * step;
+  } while (dec100 === frac100 || Math.abs(dec100 - frac100) > 20);
+  return htmlProblem('frac-row', `${fracD(n, d)} ${symBlank(frac100 > dec100 ? '>' : '<')} <span class="eq-txt">${dec100 / 100}</span>`);
 }

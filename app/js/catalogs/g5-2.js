@@ -43,6 +43,7 @@ import {
   genG52U4DecimalTimesInt, genG52U4IntTimesDecimal,
   genG52U4DecimalTimesIntMixedPlaces, genG52U4IntTimesDecimalMixedPlaces,
   genG52U4DecimalTimesDecimalMixedPlaces, genG52U4DecimalTimes10,
+  genG52U4Decimal2TimesInt, genG52U4IntTimesDecimal2,
   genG52U4PointShift, genG52U4ProductToDecimal,
 } from '../generators/g5-2/u4.js';
 
@@ -289,6 +290,10 @@ const u4 = defineUnit(GRADE_ID, 'u4', '소수의 곱셈', [
       id: 'u4_main_decimal_times_int_horizontal',
       prereqs: DECIMAL_MUL_PREREQS,
     }),
+    학습지('(소수 두 자리 수) × (자연수) 가로셈', T.decimalHorizontal, genG52U4Decimal2TimesInt, {
+      id: 'u4_main_decimal2_times_int_horizontal',
+      prereqs: DECIMAL_MUL_PREREQS,
+    }),
   ]),
   차시('2차시 (자연수) × (소수)', { grid: 'practice', count: 15 }, [
     학습지('(자연수) × (소수) 계산 과정 1 (분수로)', T.decimalFracStep, genG52U4IntTimesDecimalMixedPlaces, {
@@ -314,6 +319,10 @@ const u4 = defineUnit(GRADE_ID, 'u4', '소수의 곱셈', [
       id: 'u4_main_int_times_decimal_horizontal',
       prereqs: DECIMAL_MUL_PREREQS,
     }),
+    학습지('(자연수) × (소수 두 자리 수) 가로셈', T.decimalHorizontal, genG52U4IntTimesDecimal2, {
+      id: 'u4_main_int_times_decimal2_horizontal',
+      prereqs: DECIMAL_MUL_PREREQS,
+    }),
   ]),
   차시('3차시 (소수) × (소수)', { grid: 'practice', count: 15 }, [
     학습지('(소수) × (소수) 계산 과정 1 (분수로)', T.decimalFracStep, genG52U4DecimalTimesDecimalMixedPlaces, {
@@ -337,10 +346,14 @@ const u4 = defineUnit(GRADE_ID, 'u4', '소수의 곱셈', [
     }),
   ]),
   차시('4차시 소수에 10, 100 곱하기', { grid: 'standard', count: 20 }, [
-    학습지('소수 × 10, 100', T.decimalVertical, genG52U4DecimalTimes10, {
+    학습지('소수 × 10, 100 세로셈', T.decimalVertical, genG52U4DecimalTimes10, {
       id: 'u4_main_decimal_times_10_100',
       prereqs: DECIMAL_MUL_PREREQS,
       ...DECIMAL_MUL_GRID_LAYOUT,
+    }),
+    학습지('소수 × 10, 100 가로셈', T.decimalHorizontal, genG52U4DecimalTimes10, {
+      id: 'u4_main_decimal_times_10_100_horizontal', grid: 'practice', count: 15,
+      prereqs: DECIMAL_MUL_PREREQS,
     }),
   ]),
   // [6수01-13] 곱의 소수점 위치
@@ -368,12 +381,15 @@ const REVIEW_FRAC_CONTROLS = { controls: { fractionDifficulty: { stages: [1, 2, 
 const reviewSame = defineUnit(GRADE_ID, REVIEW_UNIT_ID, '분수 총연습', [
   차시('분모가 같은 분수의 덧셈', REVIEW_FRAC_CONTROLS, [
     학습지('분모 같은 분수의 덧셈: 진분수끼리 (합이 1 이상·미만 섞기)', T.sameFracMixed, genG52ReviewSameAdd13, { id: 'frac_review_same_add_13', layout: { countMultiple: 2 } }),
+    학습지('분모 같은 분수의 덧셈: 진분수끼리 단순 계산 (합이 1 이상·미만 섞기)', T.sameFracMixedSimple, genG52ReviewSameAdd13, { id: 'frac_review_same_add_13_simple', layout: { countMultiple: 2 } }),
     학습지('분모 같은 분수의 덧셈: 대분수끼리 (받아올림 있음·없음 섞기)', T.sameFracMixed, genG52ReviewSameAdd24, { id: 'frac_review_same_add_24', layout: { preset: 'oneColRows', rows: 6, countMultiple: 2 } }),
+    학습지('분모 같은 분수의 덧셈: 대분수끼리 단순 계산 (받아올림 있음·없음 섞기)', T.sameFracMixedSimple, genG52ReviewSameAdd24, { id: 'frac_review_same_add_24_simple', count: 16, layout: { preset: 'fracTwoCol', countMultiple: 2 } }),
     학습지('분모 같은 분수의 덧셈: 모두 섞기', T.sameFracMixed, genG52ReviewSameAddAll, { id: 'frac_review_same_add_all', layout: { preset: 'oneColRows', rows: 8 } }),
     학습지('분모 같은 분수의 덧셈: 모두 섞기 (단순 계산)', T.sameFracMixedSimple, genG52ReviewSameAddAll, { id: 'frac_review_same_add_all_simple' }),
   ]),
   차시('분모가 같은 분수의 뺄셈', REVIEW_FRAC_CONTROLS, [
     학습지('분모 같은 분수의 뺄셈: 받아내림 있음 ((자연수)−(진분수), (대분수)−(대분수))', T.sameFracMixed, genG52ReviewSameSub13, { id: 'frac_review_same_sub_13', layout: { preset: 'oneColRows', rows: 6, countMultiple: 2 } }),
+    학습지('분모 같은 분수의 뺄셈: 받아내림 있음 단순 계산 ((자연수)−(진분수), (대분수)−(대분수))', T.sameFracMixedSimple, genG52ReviewSameSub13, { id: 'frac_review_same_sub_13_simple', count: 16, layout: { preset: 'fracTwoCol', countMultiple: 2 } }),
     학습지('분모 같은 분수의 뺄셈: 받아내림 없음 ((진분수)−(진분수), (대분수)−(대분수))', T.sameFracMixed, genG52ReviewSameSub24, { id: 'frac_review_same_sub_24', layout: { countMultiple: 2 } }),
     학습지('분모 같은 분수의 뺄셈: 모두 섞기', T.sameFracMixed, genG52ReviewSameSubAll, { id: 'frac_review_same_sub_all', layout: { preset: 'oneColRows', rows: 8 } }),
     학습지('분모 같은 분수의 뺄셈: 모두 섞기 (단순 계산)', T.sameFracMixedSimple, genG52ReviewSameSubAll, { id: 'frac_review_same_sub_all_simple' }),

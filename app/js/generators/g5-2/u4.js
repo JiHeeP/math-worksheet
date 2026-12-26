@@ -92,6 +92,15 @@ export function genG52U4IntTimesDecimalMixedPlaces(_context = {}, problemIndex) 
   return decimalProblem(rand(2, 9), 0, randDecimalInt(places), places);
 }
 
+/** 연산 집중용: 소수 두 자리 수만 (1.36 × 7, 7 × 1.36) */
+export function genG52U4Decimal2TimesInt() {
+  return decimalProblem(randDecimalInt(2), 2, rand(2, 9), 0);
+}
+
+export function genG52U4IntTimesDecimal2() {
+  return decimalProblem(rand(2, 9), 0, randDecimalInt(2), 2);
+}
+
 /**
  * (소수) × (소수): 소수 한 자리와 두 자리를 문항 번호에 따라 섞어 출제
  *   1, 4, 7 … 번 → 한 자리 × 한 자리 (2.6 × 0.7, 1/100배)

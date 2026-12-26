@@ -128,6 +128,8 @@ data-ans 속성 파싱 → 음의 부호 / 소수점 / "0" 단독 토큰 0건 �
 
 분수 덧셈·뺄셈 단계 풀이 학습지('… 계산 과정')에는 같은 생성기로 만든 **단순 계산 짝**을 바로 위에 둔다: `학습지('라벨', simpleCalc(T.xxxStep), gen, { id: '…_simple' })`. 템플릿에 `compact(data)` 가 있어야 한다 (2026-12-21).
 
+자연수 혼합계산(5-1 1단원)은 생성기가 `{ expr, ans }` 만 반환하고, 연산 집중은 `T.horizontal`, 계산 과정은 `T.mixedCalcStep` 으로 짝을 만든다 (2026-12-26).
+
 ### 학습지 출처 (`from`) 매핑
 
 각 학습지의 출처 학년·학기를 카탈로그에 명시. 드롭다운 표시 규칙:
@@ -147,7 +149,7 @@ data-ans 속성 파싱 → 음의 부호 / 소수점 / "0" 단독 토큰 0건 �
 | `layout.countMultiple` | 문항 수를 이 배수로 (반반 섞기 = 2) | `layout: { countMultiple: 2 }` |
 | `source` | [선수학습] 복제본 → 원래 학년 원본 학습지. **선수학습 항목은 필수** (audit 4번) | `source: sheetRef('g2-1', 'u3_main_add_2d_vertical')` |
 | `level` | 수준 진단지 블록: 0 선수학습 · 1 기초 · 2 표준. 지정한 학습지만 `수준진단지()` 에 들어감 | `level: 1` |
-| `diagnosticGenerator` | 진단지에서만 쓰는 짧은 문항 생성기 (학습지 문항이 진단지 한 칸에 너무 길 때) | `diagnosticGenerator: genU4MainCmpCompact` |
+| `diagnosticGenerator` | 진단지에서만 쓰는 짧은 문항 생성기 (학습지 문항이 진단지 한 칸에 너무 길 때) | `diagnosticGenerator: genShortVersion` |
 
 - **앞 학기 학습지를 [선수학습] 으로 가져올 때는 `선수복제()`** (2026-11-20, 5-2·6-1·6-2 가 이 방식). 문항 생성기·배치·문항 수는 원본 그대로, `from`·`source` 는 자동으로 붙는다. 새 문항 생성기를 만들지 말 것.
   ```js

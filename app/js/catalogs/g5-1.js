@@ -41,7 +41,7 @@ import {
   genU4MainEquivFind, genU4MainEquivMake,
   genU4MainRedProcess, genU4MainRed,
   genU4MainLcdProcess, genU4MainLcd,
-  genU4MainCmp, genU4MainCmpCompact, genU4MainDecCmp,
+  genU4MainCmp, genU4MainCmpCompact, genU4MainDecCmp, genU4MainDecCmpSimple,
 } from '../generators/g5-1/u4.js';
 
 import {
@@ -81,78 +81,145 @@ const u1 = defineUnit(GRADE_ID, 'u1', '자연수의 혼합계산', [
     학습지('세 자리 수 ÷ 한 자리 수 (세로셈)', genDiv3d1, { id: 'u1_pre_div_3d1', source: sheetRef('g3-2', 'u3_main_div_3d1'), grid: 'divgrid', count: 9, from: 'g3-2' }),
   ]),
   차시('1차시 덧셈과 뺄셈이 섞여 있는 식 계산하기', { grid: 'standard', count: 20 }, [
-    학습지('덧셈·뺄셈 혼합(순서)', genU1MainAddSubOrder, {
+    학습지('덧셈·뺄셈 혼합(순서)', T.horizontal, genU1MainAddSubOrder, {
       id: 'u1_main_addsub_order', level: 1,
       prereqs: [unitRef('g3-1', 'u1')],
       controls: { numberDifficulty: { stages: [1, 2, 3] } },
     }),
-    학습지('덧셈·뺄셈 혼합(괄호)', genU1MainAddSubParen, {
+    학습지('덧셈·뺄셈 혼합(순서) 계산 과정', T.mixedCalcStep, genU1MainAddSubOrder, {
+      id: 'u1_main_addsub_order_step', layout: 'twoCol', grid: 'concept', count: 10,
+      prereqs: [unitRef('g3-1', 'u1')],
+      controls: { numberDifficulty: { stages: [1, 2, 3] } },
+    }),
+    학습지('덧셈·뺄셈 혼합(괄호)', T.horizontal, genU1MainAddSubParen, {
       id: 'u1_main_addsub_paren',
       prereqs: [sheetRef('u1_main_addsub_order')],
       controls: { numberDifficulty: { stages: [1, 2, 3] } },
     }),
-    학습지('덧셈·뺄셈 혼합(괄호, 순서)', genU1MainAddSubParenOrder, {
+    학습지('덧셈·뺄셈 혼합(괄호) 계산 과정', T.mixedCalcStep, genU1MainAddSubParen, {
+      id: 'u1_main_addsub_paren_step', layout: 'twoCol', grid: 'concept', count: 10,
+      prereqs: [sheetRef('u1_main_addsub_order')],
+      controls: { numberDifficulty: { stages: [1, 2, 3] } },
+    }),
+    학습지('덧셈·뺄셈 혼합(괄호, 순서)', T.horizontal, genU1MainAddSubParenOrder, {
       id: 'u1_main_addsub_mix',
+      prereqs: [sheetRef('u1_main_addsub_paren')],
+      controls: { numberDifficulty: { stages: [1, 2, 3] } },
+    }),
+    학습지('덧셈·뺄셈 혼합(괄호, 순서) 계산 과정', T.mixedCalcStep, genU1MainAddSubParenOrder, {
+      id: 'u1_main_addsub_mix_step', layout: 'twoCol', grid: 'concept', count: 10,
       prereqs: [sheetRef('u1_main_addsub_paren')],
       controls: { numberDifficulty: { stages: [1, 2, 3] } },
     }),
   ]),
   차시('2차시 곱셈과 나눗셈이 섞여 있는 식 계산하기', { grid: 'standard', count: 20 }, [
-    학습지('곱셈·나눗셈 혼합(순서)', genU1MainMulDivOrder, {
+    학습지('곱셈·나눗셈 혼합(순서)', T.horizontal, genU1MainMulDivOrder, {
       id: 'u1_main_muldiv_order', level: 1,
       prereqs: [unitRef('g3-2', 'u1'), unitRef('g3-2', 'u3'), unitRef('g4-1', 'u3')],
       controls: { numberDifficulty: { stages: [1, 2, 3] } },
     }),
-    학습지('곱셈·나눗셈 혼합(괄호)', genU1MainMulDivParen, {
+    학습지('곱셈·나눗셈 혼합(순서) 계산 과정', T.mixedCalcStep, genU1MainMulDivOrder, {
+      id: 'u1_main_muldiv_order_step', layout: 'twoCol', grid: 'concept', count: 10,
+      prereqs: [unitRef('g3-2', 'u1'), unitRef('g3-2', 'u3'), unitRef('g4-1', 'u3')],
+      controls: { numberDifficulty: { stages: [1, 2, 3] } },
+    }),
+    학습지('곱셈·나눗셈 혼합(괄호)', T.horizontal, genU1MainMulDivParen, {
       id: 'u1_main_muldiv_paren',
       prereqs: [sheetRef('u1_main_muldiv_order')],
     }),
-    학습지('곱셈·나눗셈 혼합(괄호, 순서)', genU1MainMulDivMix, {
+    학습지('곱셈·나눗셈 혼합(괄호) 계산 과정', T.mixedCalcStep, genU1MainMulDivParen, {
+      id: 'u1_main_muldiv_paren_step', layout: 'twoCol', grid: 'concept', count: 10,
+      prereqs: [sheetRef('u1_main_muldiv_order')],
+    }),
+    학습지('곱셈·나눗셈 혼합(괄호, 순서)', T.horizontal, genU1MainMulDivMix, {
       id: 'u1_main_muldiv', layout: 'threePlusHoriz',
+      prereqs: [sheetRef('u1_main_muldiv_paren')],
+    }),
+    학습지('곱셈·나눗셈 혼합(괄호, 순서) 계산 과정', T.mixedCalcStep, genU1MainMulDivMix, {
+      id: 'u1_main_muldiv_step', layout: 'twoCol', grid: 'concept', count: 10,
       prereqs: [sheetRef('u1_main_muldiv_paren')],
     }),
   ]),
   차시('3차시 덧셈, 뺄셈, 곱셈이 섞여 있는 식 계산하기', { grid: 'standard', count: 20 }, [
-    학습지('덧셈·뺄셈·곱셈 혼합(순서)', genU1MainAddSubMulOrder, {
+    학습지('덧셈·뺄셈·곱셈 혼합(순서)', T.horizontal, genU1MainAddSubMulOrder, {
       id: 'u1_main_addsubmul_order',
       prereqs: [sheetRef('u1_main_addsub_mix'), sheetRef('u1_main_muldiv')],
     }),
-    학습지('덧셈·뺄셈·곱셈 혼합(괄호)', genU1MainAddSubMulParen, {
+    학습지('덧셈·뺄셈·곱셈 혼합(순서) 계산 과정', T.mixedCalcStep, genU1MainAddSubMulOrder, {
+      id: 'u1_main_addsubmul_order_step', layout: 'twoCol', grid: 'concept', count: 10,
+      prereqs: [sheetRef('u1_main_addsub_mix'), sheetRef('u1_main_muldiv')],
+    }),
+    학습지('덧셈·뺄셈·곱셈 혼합(괄호)', T.horizontal, genU1MainAddSubMulParen, {
       id: 'u1_main_addsubmul_paren',
       prereqs: [sheetRef('u1_main_addsubmul_order')],
     }),
-    학습지('덧셈·뺄셈·곱셈 혼합(괄호, 순서)', genU1MainAddSubMul, {
+    학습지('덧셈·뺄셈·곱셈 혼합(괄호) 계산 과정', T.mixedCalcStep, genU1MainAddSubMulParen, {
+      id: 'u1_main_addsubmul_paren_step', layout: 'twoCol', grid: 'concept', count: 10,
+      prereqs: [sheetRef('u1_main_addsubmul_order')],
+    }),
+    학습지('덧셈·뺄셈·곱셈 혼합(괄호, 순서)', T.horizontal, genU1MainAddSubMul, {
       id: 'u1_main_addsubmul', level: 2, layout: 'threePlusHoriz',
+      prereqs: [sheetRef('u1_main_addsubmul_paren')],
+    }),
+    학습지('덧셈·뺄셈·곱셈 혼합(괄호, 순서) 계산 과정', T.mixedCalcStep, genU1MainAddSubMul, {
+      id: 'u1_main_addsubmul_step', layout: 'twoCol', grid: 'concept', count: 10,
       prereqs: [sheetRef('u1_main_addsubmul_paren')],
     }),
   ]),
   차시('4차시 덧셈, 뺄셈, 나눗셈이 섞여 있는 식 계산하기', { grid: 'standard', count: 20 }, [
-    학습지('덧셈·뺄셈·나눗셈 혼합(순서)', genU1MainAddSubDivOrder, {
+    학습지('덧셈·뺄셈·나눗셈 혼합(순서)', T.horizontal, genU1MainAddSubDivOrder, {
       id: 'u1_main_addsubdiv_order',
       prereqs: [sheetRef('u1_main_addsub_mix'), sheetRef('u1_main_muldiv')],
     }),
-    학습지('덧셈·뺄셈·나눗셈 혼합(괄호)', genU1MainAddSubDivParen, {
+    학습지('덧셈·뺄셈·나눗셈 혼합(순서) 계산 과정', T.mixedCalcStep, genU1MainAddSubDivOrder, {
+      id: 'u1_main_addsubdiv_order_step', layout: 'twoCol', grid: 'concept', count: 10,
+      prereqs: [sheetRef('u1_main_addsub_mix'), sheetRef('u1_main_muldiv')],
+    }),
+    학습지('덧셈·뺄셈·나눗셈 혼합(괄호)', T.horizontal, genU1MainAddSubDivParen, {
       id: 'u1_main_addsubdiv_paren',
       prereqs: [sheetRef('u1_main_addsubdiv_order')],
     }),
-    학습지('덧셈·뺄셈·나눗셈 혼합(괄호, 순서)', genU1MainAddSubDiv, {
+    학습지('덧셈·뺄셈·나눗셈 혼합(괄호) 계산 과정', T.mixedCalcStep, genU1MainAddSubDivParen, {
+      id: 'u1_main_addsubdiv_paren_step', layout: 'twoCol', grid: 'concept', count: 10,
+      prereqs: [sheetRef('u1_main_addsubdiv_order')],
+    }),
+    학습지('덧셈·뺄셈·나눗셈 혼합(괄호, 순서)', T.horizontal, genU1MainAddSubDiv, {
       id: 'u1_main_addsubdiv', layout: 'threePlusHoriz',
+      prereqs: [sheetRef('u1_main_addsubdiv_paren')],
+    }),
+    학습지('덧셈·뺄셈·나눗셈 혼합(괄호, 순서) 계산 과정', T.mixedCalcStep, genU1MainAddSubDiv, {
+      id: 'u1_main_addsubdiv_step', layout: 'twoCol', grid: 'concept', count: 10,
       prereqs: [sheetRef('u1_main_addsubdiv_paren')],
     }),
   ]),
   차시('5차시 덧셈, 뺄셈, 곱셈, 나눗셈이 섞여 있는 식 계산하기', { grid: 'standard', count: 20 }, [
-    학습지('사칙 혼합(순서)', genU1MainMixOrder, {
+    학습지('사칙 혼합(순서)', T.horizontal, genU1MainMixOrder, {
       id: 'u1_main_mix_order',
       prereqs: [sheetRef('u1_main_addsubmul'), sheetRef('u1_main_addsubdiv')],
       controls: { numberDifficulty: { stages: [1, 2, 3] } },
     }),
-    학습지('사칙 혼합(괄호)', genU1MainMixParen, {
+    학습지('사칙 혼합(순서) 계산 과정', T.mixedCalcStep, genU1MainMixOrder, {
+      id: 'u1_main_mix_order_step', layout: 'twoCol', grid: 'concept', count: 10,
+      prereqs: [sheetRef('u1_main_addsubmul'), sheetRef('u1_main_addsubdiv')],
+      controls: { numberDifficulty: { stages: [1, 2, 3] } },
+    }),
+    학습지('사칙 혼합(괄호)', T.horizontal, genU1MainMixParen, {
       id: 'u1_main_mix_paren',
       prereqs: [sheetRef('u1_main_mix_order')],
       controls: { numberDifficulty: { stages: [1, 2, 3] } },
     }),
-    학습지('사칙 혼합(괄호, 순서)', genU1MainMix, {
+    학습지('사칙 혼합(괄호) 계산 과정', T.mixedCalcStep, genU1MainMixParen, {
+      id: 'u1_main_mix_paren_step', layout: 'twoCol', grid: 'concept', count: 10,
+      prereqs: [sheetRef('u1_main_mix_order')],
+      controls: { numberDifficulty: { stages: [1, 2, 3] } },
+    }),
+    학습지('사칙 혼합(괄호, 순서)', T.horizontal, genU1MainMix, {
       id: 'u1_main_mix', level: 2, layout: 'threePlusHoriz',
+      prereqs: [sheetRef('u1_main_mix_paren')],
+      controls: { numberDifficulty: { stages: [1, 2, 3] } },
+    }),
+    학습지('사칙 혼합(괄호, 순서) 계산 과정', T.mixedCalcStep, genU1MainMix, {
+      id: 'u1_main_mix_step', layout: 'twoCol', grid: 'concept', count: 10,
       prereqs: [sheetRef('u1_main_mix_paren')],
       controls: { numberDifficulty: { stages: [1, 2, 3] } },
     }),
@@ -263,13 +330,21 @@ const u4 = defineUnit(GRADE_ID, 'u4', '약분과 통분', [
     }),
   ]),
   차시('5차시 분수의 크기 비교하기', { controls: { fractionDifficulty: { stages: [1, 2, 3] } } }, [
-    학습지('분수 크기 비교', genU4MainCmp, {
-      id: 'u4_main_cmp', level: 2, diagnosticGenerator: genU4MainCmpCompact, grid: 'concept', count: 8,
+    학습지('분수 크기 비교', genU4MainCmpCompact, {
+      id: 'u4_main_cmp_simple', level: 2, grid: 'practice', count: 15,
+      prereqs: [sheetRef('u4_main_lcd')],
+    }),
+    학습지('분수 크기 비교 (과정 연습)', genU4MainCmp, {
+      id: 'u4_main_cmp', grid: 'concept', count: 8,
       prereqs: [sheetRef('u4_main_lcd')],
     }),
   ]),
   차시('6차시 분수와 소수의 크기 비교하기', [
-    학습지('분수와 소수 크기 비교', genU4MainDecCmp, {
+    학습지('분수와 소수 크기 비교', genU4MainDecCmpSimple, {
+      id: 'u4_main_dec_cmp_simple', grid: 'practice', count: 15,
+      prereqs: [sheetRef('u4_main_cmp'), unitRef('g3-1', 'u6')],
+    }),
+    학습지('분수와 소수 크기 비교 (과정 연습)', genU4MainDecCmp, {
       id: 'u4_main_dec_cmp', grid: 'concept', count: 8,
       prereqs: [sheetRef('u4_main_cmp'), unitRef('g3-1', 'u6')],
     }),
