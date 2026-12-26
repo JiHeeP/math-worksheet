@@ -547,3 +547,37 @@ export function mulSplitAreaSvg(a, tens, ones) {
 
   return `<svg class="shape-svg mul-area-svg" viewBox="0 0 186 108" aria-hidden="true">${parts.join('')}</svg>`;
 }
+
+/**
+ * 자연수 혼합계산 식을 계산 순서대로 한 단계씩 풀어 준다.
+ * 순서: 괄호 안 → 곱셈·나눗셈(앞에서부터) → 덧셈·뺄셈(앞에서부터)
+ *   mixedCalcSteps('48 + 3 × 3 − 32 ÷ 8')
+ *   → [ 48 + [9] − 32 ÷ 8 ], [ 48 + [9] − [4] ], [ [57] − [4] ], [ [53] ]
+ * 각 단계는 { text, isResult } 토큰 배열. isResult = 앞에서 계산해 얻은 수(학생이 쓰는 칸).
+ */
+export function mixedCalcSteps(expr) {
+  const isOp = (token) => token && ['+', '\u2212', '\u00d7', '\u00f7'].includes(token.text);
+  let tokens = expr.match(/\d+|[()+\u2212\u00d7\u00f7]/g).map((text) => ({ text, isResult: false }));
+  const steps = [];
+
+  while (tokens.some(isOp)) {
+    // 가장 안쪽 괄호가 있으면 그 안에서, 없으면 식 전체에서 다음에 계산할 기호를 찾는다
+    const close = tokens.findIndex((token) => token.text === ')');
+    const open = close === -1 ? -1 : tokens.slice(0, close).map((token) => token.text).lastIndexOf('(');
+    const end = close === -1 ? tokens.length : close;
+    const findOp = (ops) => tokens.findIndex((token, i) => i > open && i < end && ops.includes(token.text));
+    let at = findOp(['\u00d7', '\u00f7']);
+    if (at === -1) at = findOp(['+', '\u2212']);
+
+    const a = Number(tokens[at - 1].text), b = Number(tokens[at + 1].text);
+    const value = { '+': a + b, '\u2212': a - b, '\u00d7': a * b, '\u00f7': a / b }[tokens[at].text];
+    const result = { text: String(value), isResult: true };
+    // 괄호 안 계산이 끝나면 괄호도 함께 없앤다
+    const closesParen = open !== -1 && close - open === 4;
+    const from = closesParen ? open : at - 1;
+    const to = closesParen ? close : at + 1;
+    tokens = [...tokens.slice(0, from), result, ...tokens.slice(to + 1)];
+    steps.push(tokens);
+  }
+  return steps;
+}

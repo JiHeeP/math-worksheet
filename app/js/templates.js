@@ -23,7 +23,7 @@ import {
   relationTableHtml, perimeterTriangleSvg, rectangleSvg,
   triangleSvg, parallelogramSvg, trapezoidSvg, rhombusSvg,
   unitGridSvg, splitDiagramHtml,
-  fracAreaModelSvg, mixedAreaModelSvg, mulSplitAreaSvg,
+  fracAreaModelSvg, mixedAreaModelSvg, mulSplitAreaSvg, mixedCalcSteps,
 } from './helpers.js';
 
 /* ================================================================
@@ -94,6 +94,11 @@ function compactFracProblem({ w1 = 0, n1, d1, w2 = 0, n2, d2, op }) {
 }
 
 /** 분모 같은 분수 (4-2) 의 한 줄 꼴: 식 = □. 답은 약분하지 않는다 (helpers sameDenResultHtml). */
+/** 분모 같은 분수 계산의 답: 4학년은 약분하지 않고, 5학년 총연습(reduce=true)은 약분 */
+function sameDenAnswerHtml(num, d, reduce) {
+  return reduce ? formulaResultHtml(num, d) : sameDenResultHtml(num, d);
+}
+
 function sameDenLine(left, opText, right, answerHtml) {
   return htmlProblem('frac-row', `${left} <span class="op-txt">${opText}</span> ${right} <span class="eq-txt">=</span> ${answerHtml}`);
 }
@@ -501,17 +506,11 @@ function inlineMixedSubSeparate(w1, n1, d1, w2, n2, d2) {
 /* ── 분모 같은 분수 받아올림/받아내림 단계 풀이 (4-2용) ── */
 
 /** (진분수)+(진분수), 합이 1 이상 — 가분수 → 대분수 변환 단계 */
-function inlineSameFracAddGe1(a, b, d) {
+function inlineSameFracAddGe1(a, b, d, reduce = false) {
   const sum = a + b;
-  const whole = Math.floor(sum / d);
-  const remain = sum % d;
   let s = `${fracD(a, d)} <span class="op-txt">+</span> ${fracD(b, d)}`;
   s += ` <span class="eq-txt">=</span> ${fracD(numBlank(sum), d)}`;
-  if (remain === 0) {
-    s += ` <span class="eq-txt">=</span> ${numBlank(whole)}`;
-  } else {
-    s += ` <span class="eq-txt">=</span> ${mixedBlank(whole, remain, d)}`;
-  }
+  s += ` <span class="eq-txt">=</span> ${sameDenAnswerHtml(sum, d, reduce)}`;
   return s;
 }
 
@@ -519,7 +518,7 @@ function inlineSameFracAddGe1(a, b, d) {
 function inline1MinusFrac(n, d, reduce = false) {
   let s = `1 <span class="op-txt">−</span> ${fracD(n, d)}`;
   s += ` <span class="eq-txt">=</span> ${fracBlank(d, d)} <span class="op-txt">−</span> ${fracD(n, d)}`;
-  s += ` <span class="eq-txt">=</span> ${reduce ? formulaResultHtml(d - n, d) : sameDenResultHtml(d - n, d)}`;
+  s += ` <span class="eq-txt">=</span> ${sameDenAnswerHtml(d - n, d, reduce)}`;
   return s;
 }
 
@@ -539,10 +538,10 @@ function inlineSameFracOneLine({ type, a, b, w1, n1, w2, n2, d }) {
   throw new Error(`sameFracMixed: 알 수 없는 유형 ${type}`);
 }
 
-function inlineIntMinusFrac(w, n, d) {
+function inlineIntMinusFrac(w, n, d, reduce = false) {
   let s = `${w} <span class="op-txt">−</span> ${fracD(n, d)}`;
   s += ` <span class="eq-txt">=</span> ${mixedBlank(w - 1, d, d)} <span class="op-txt">−</span> ${fracD(n, d)}`;
-  s += ` <span class="eq-txt">=</span> ${mixedBlank(w - 1, d - n, d)}`;
+  s += ` <span class="eq-txt">=</span> ${sameDenAnswerHtml(w * d - n, d, reduce)}`;
   return s;
 }
 
@@ -560,26 +559,19 @@ function inlineIntMinusMixed(w, wm, n, d) {
 }
 
 /** 분모 같은 (대분수)+(대분수), 받아올림 있음 — 자연수·분수 따로 */
-function inlineSameMixedAddCarry(w1, n1, w2, n2, d) {
+function inlineSameMixedAddCarry(w1, n1, w2, n2, d, reduce = false) {
   const fracSum = n1 + n2;
   const wholeSum = w1 + w2;
-  const extraWhole = Math.floor(fracSum / d);
-  const remain = fracSum % d;
-  const finalWhole = wholeSum + extraWhole;
 
   const line1 = `${mixedD(w1, n1, d)} <span class="op-txt">+</span> ${mixedD(w2, n2, d)}`;
   const line2 = `<span class="eq-txt">=</span> (${numBlank(w1)} + ${numBlank(w2)}) + (${fracD(n1, d)} <span class="op-txt">+</span> ${fracD(n2, d)})`;
   let line3 = `<span class="eq-txt">=</span> ${numBlank(wholeSum)} + ${fracD(numBlank(fracSum), d)}`;
-  if (remain === 0) {
-    line3 += ` <span class="eq-txt">=</span> ${numBlank(finalWhole)}`;
-  } else {
-    line3 += ` <span class="eq-txt">=</span> ${mixedBlank(finalWhole, remain, d)}`;
-  }
+  line3 += ` <span class="eq-txt">=</span> ${sameDenAnswerHtml(wholeSum * d + fracSum, d, reduce)}`;
   return { line1, line2, line3 };
 }
 
 /** 분모 같은 (대분수)−(대분수), 받아내림 있음 — 자연수·분수 따로 */
-function inlineSameMixedSubBorrow(w1, n1, w2, n2, d) {
+function inlineSameMixedSubBorrow(w1, n1, w2, n2, d, reduce = false) {
   const borrowedN1 = n1 + d;
   const fracDiff = borrowedN1 - n2;
   const wholeDiff = w1 - w2 - 1;
@@ -587,13 +579,7 @@ function inlineSameMixedSubBorrow(w1, n1, w2, n2, d) {
   const line1 = `${mixedD(w1, n1, d)} <span class="op-txt">−</span> ${mixedD(w2, n2, d)}`;
   const line2 = `<span class="eq-txt">=</span> (${numBlank(w1 - 1)} − ${numBlank(w2)}) + (${fracD(numBlank(borrowedN1), d)} <span class="op-txt">−</span> ${fracD(n2, d)})`;
   let line3 = `<span class="eq-txt">=</span> ${numBlank(wholeDiff)} + ${fracD(numBlank(fracDiff), d)}`;
-  if (fracDiff === 0) {
-    line3 += ` <span class="eq-txt">=</span> ${numBlank(wholeDiff)}`;
-  } else if (wholeDiff === 0) {
-    line3 += ` <span class="eq-txt">=</span> ${fracBlank(fracDiff, d)}`;
-  } else {
-    line3 += ` <span class="eq-txt">=</span> ${mixedBlank(wholeDiff, fracDiff, d)}`;
-  }
+  line3 += ` <span class="eq-txt">=</span> ${sameDenAnswerHtml(wholeDiff * d + fracDiff, d, reduce)}`;
   return { line1, line2, line3 };
 }
 
@@ -999,6 +985,27 @@ export const T = {
     render: ({ expr, ans, unit }) => horizProblem(expr, numBlank(ans, unit || '')),
   },
 
+  /**
+   * 자연수 혼합계산 계산 과정 — 한 번에 한 가지만 계산하며 줄을 바꿔 쓰기
+   *   48 + 3 × 3 − 32 ÷ 8
+   *   = 48 + □ − 32 ÷ 8
+   *   = 48 + □ − □
+   *   = □ − □
+   *   = □
+   * 앞줄에서 구한 수는 다음 줄에서도 빈칸으로 두어 답이 드러나지 않게 한다.
+   */
+  mixedCalcStep: {
+    grid: 'concept', count: 10,
+    compact: ({ expr, ans }) => horizProblem(expr, numBlank(ans)),
+    render: ({ expr }) => {
+      const rows = mixedCalcSteps(expr).map((tokens) => {
+        const body = tokens.map(({ text, isResult }) => (isResult ? numBlank(text) : `<span>${text}</span>`)).join('');
+        return `<span class="eq-txt">=</span><span class="mixed-calc-row">${body}</span>`;
+      }).join('');
+      return htmlProblem('mixed-calc-step', `<span></span><span class="mixed-calc-row">${expr}</span>${rows}`);
+    },
+  },
+
   /** 세로셈 (사칙연산) */
   vertical: {
     grid: 'standard', count: 20,
@@ -1152,8 +1159,8 @@ export const T = {
   /** 분모 같은 (진분수)+(진분수), 합 ≥ 1 — 가분수→대분수 변환 단계 */
   sameFracAddGe1Step: {
     grid: 'wide', count: 6,
-    compact: ({ a, b, d }) => sameDenLine(fracD(a, d), '+', fracD(b, d), sameDenResultHtml(a + b, d)),
-    render: ({ a, b, d }) => fracStepProblem(inlineSameFracAddGe1(a, b, d)),
+    compact: ({ a, b, d, reduce }) => sameDenLine(fracD(a, d), '+', fracD(b, d), sameDenAnswerHtml(a + b, d, reduce)),
+    render: ({ a, b, d, reduce }) => fracStepProblem(inlineSameFracAddGe1(a, b, d, reduce)),
   },
 
   /**
@@ -1164,11 +1171,12 @@ export const T = {
    */
   sameFracMixed: {
     grid: 'wide', count: 8,
-    render: (data) => {
+    render: (problem) => {
+      const data = { ...problem, reduce: true }; // 5학년: 답을 약분
       const { type } = data;
       if (type === 'addGe1') return T.sameFracAddGe1Step.render(data);
       if (type === 'mixedAddCarry') return T.sameMixedAddCarryStep.render(data);
-      if (type === 'oneMinusFrac') return T.oneMinusFracStep.render({ ...data, reduce: true }); // 5학년: 약분
+      if (type === 'oneMinusFrac') return T.oneMinusFracStep.render(data);
       if (type === 'intMinusFrac') return T.intMinusFracStep.render(data);
       if (type === 'mixedSubBorrow') return T.sameMixedSubBorrowStep.render(data);
       return htmlProblem('frac-row', inlineSameFracOneLine(data));
@@ -1178,11 +1186,12 @@ export const T = {
   /** sameFracMixed 의 단순 계산판: 모든 유형을 '식 = □' 한 줄로 (2026-12-21) */
   sameFracMixedSimple: {
     grid: 'practice', count: 15,
-    render: (data) => {
+    render: (problem) => {
+      const data = { ...problem, reduce: true }; // 5학년: 답을 약분
       const { type } = data;
       if (type === 'addGe1') return T.sameFracAddGe1Step.compact(data);
       if (type === 'mixedAddCarry') return T.sameMixedAddCarryStep.compact(data);
-      if (type === 'oneMinusFrac') return T.oneMinusFracStep.compact({ ...data, reduce: true }); // 5학년: 약분
+      if (type === 'oneMinusFrac') return T.oneMinusFracStep.compact(data);
       if (type === 'intMinusFrac') return T.intMinusFracStep.compact(data);
       if (type === 'mixedSubBorrow') return T.sameMixedSubBorrowStep.compact(data);
       return htmlProblem('frac-row', inlineSameFracOneLine(data));
@@ -1192,15 +1201,15 @@ export const T = {
   /** 1 − (진분수) — 1 = d/d 변환 단계 */
   oneMinusFracStep: {
     grid: 'wide', count: 6,
-    compact: ({ n, d, reduce }) => sameDenLine('1', '\u2212', fracD(n, d), reduce ? formulaResultHtml(d - n, d) : sameDenResultHtml(d - n, d)),
+    compact: ({ n, d, reduce }) => sameDenLine('1', '\u2212', fracD(n, d), sameDenAnswerHtml(d - n, d, reduce)),
     render: ({ n, d, reduce }) => fracStepProblem(inline1MinusFrac(n, d, reduce)),
   },
 
   /** (자연수) − (진분수) — 자연수 받아내림 단계 */
   intMinusFracStep: {
     grid: 'wide', count: 6,
-    compact: ({ w, n, d }) => sameDenLine(String(w), '\u2212', fracD(n, d), sameDenResultHtml(w * d - n, d)),
-    render: ({ w, n, d }) => fracStepProblem(inlineIntMinusFrac(w, n, d)),
+    compact: ({ w, n, d, reduce }) => sameDenLine(String(w), '\u2212', fracD(n, d), sameDenAnswerHtml(w * d - n, d, reduce)),
+    render: ({ w, n, d, reduce }) => fracStepProblem(inlineIntMinusFrac(w, n, d, reduce)),
   },
 
   /** (자연수) − (대분수) — 자연수 받아내림 단계 */
@@ -1213,15 +1222,15 @@ export const T = {
   /** 분모 같은 (대분수)+(대분수), 받아올림 — 자연수·분수 따로 */
   sameMixedAddCarryStep: {
     grid: 'wide', count: 6,
-    compact: ({ w1, n1, w2, n2, d }) => sameDenLine(mixedD(w1, n1, d), '+', mixedD(w2, n2, d), sameDenResultHtml((w1 + w2) * d + n1 + n2, d)),
-    render: ({ w1, n1, w2, n2, d }) => fracStepProblemMultiLine(inlineSameMixedAddCarry(w1, n1, w2, n2, d)),
+    compact: ({ w1, n1, w2, n2, d, reduce }) => sameDenLine(mixedD(w1, n1, d), '+', mixedD(w2, n2, d), sameDenAnswerHtml((w1 + w2) * d + n1 + n2, d, reduce)),
+    render: ({ w1, n1, w2, n2, d, reduce }) => fracStepProblemMultiLine(inlineSameMixedAddCarry(w1, n1, w2, n2, d, reduce)),
   },
 
   /** 분모 같은 (대분수)−(대분수), 받아내임 — 자연수·분수 따로 */
   sameMixedSubBorrowStep: {
     grid: 'wide', count: 6,
-    compact: ({ w1, n1, w2, n2, d }) => sameDenLine(mixedD(w1, n1, d), '\u2212', mixedD(w2, n2, d), sameDenResultHtml((w1 - w2) * d + n1 - n2, d)),
-    render: ({ w1, n1, w2, n2, d }) => fracStepProblemMultiLine(inlineSameMixedSubBorrow(w1, n1, w2, n2, d)),
+    compact: ({ w1, n1, w2, n2, d, reduce }) => sameDenLine(mixedD(w1, n1, d), '\u2212', mixedD(w2, n2, d), sameDenAnswerHtml((w1 - w2) * d + n1 - n2, d, reduce)),
+    render: ({ w1, n1, w2, n2, d, reduce }) => fracStepProblemMultiLine(inlineSameMixedSubBorrow(w1, n1, w2, n2, d, reduce)),
   },
 
   /** 분수의 곱셈 — 계산 과정 */
