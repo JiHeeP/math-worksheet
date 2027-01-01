@@ -5,13 +5,16 @@
  * 분모 같은 분수 비교, 가분수 ↔ 대분수 변환 (원본 소유권)
  */
 
-import { rand, properFracLimitsForStage } from '../../utils.js';
+import { rand } from '../../utils.js';
 import { fracD, mixedD, numBlank, symBlank, fracBlank, mixedBlank } from '../../helpers.js';
 import { htmlProblem } from '../../templates.js';
 
-function pickDenominator(ctx = {}, minFloor = 2) {
-  const { dMin, dMax } = properFracLimitsForStage(ctx.fractionStage || 2);
-  return rand(Math.max(minFloor, dMin), dMax);
+// 난이도별 분모 범위: 쉬움 2~6 · 보통 5~12 · 어려움 10~20 (5-1 5단원 선수학습과 같은 기준)
+function pickDenominator(ctx = {}) {
+  const stage = ctx.fractionStage || 2;
+  if (stage === 1) return rand(2, 6);
+  if (stage === 3) return rand(10, 20);
+  return rand(5, 12);
 }
 
 export function genG32U5FracSameDenCmp() {
@@ -36,7 +39,7 @@ export function genG32U5ImproperToMixedProcess() {
 }
 
 export function genG32U5MixedToImproperProcess(ctx = {}) {
-  const d = pickDenominator(ctx, 2), w = rand(1, 4), n = rand(1, d - 1), imp = w * d + n;
+  const d = pickDenominator(ctx), w = rand(1, 4), n = rand(1, d - 1), imp = w * d + n;
   return htmlProblem(
     'concept-layout',
     `<div class="concept-card"><div class="concept-answer">${mixedD(w, n, d)} <span class="eq-txt">=</span> ${fracD(`${numBlank(w)} \u00d7 ${numBlank(d)} + ${numBlank(n)}`, d)} <span class="eq-txt">=</span> ${fracBlank(imp, d)}</div></div>`,
@@ -44,6 +47,6 @@ export function genG32U5MixedToImproperProcess(ctx = {}) {
 }
 
 export function genG32U5MixedToImproper(ctx = {}) {
-  const d = pickDenominator(ctx, 2), w = rand(1, 4), n = rand(1, d - 1), imp = w * d + n;
+  const d = pickDenominator(ctx), w = rand(1, 4), n = rand(1, d - 1), imp = w * d + n;
   return htmlProblem('frac-row', `${mixedD(w, n, d)} <span class="eq-txt">=</span> ${fracBlank(imp, d)}`);
 }

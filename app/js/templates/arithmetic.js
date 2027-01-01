@@ -194,28 +194,22 @@ export const arithmeticTemplates = {
     render: ({ svg, prompt, answer, note }) => shapeProblem(svg, prompt, answer, note || ''),
   },
 
-  /** 자연수 세로셈 격자 (자릿수 칸 표 형태 — 4단계 PDF 레일 통합용) */
+  /** 자연수 세로셈 격자 (자릿수 칸 표 형태 — 4단계 PDF 레일 통합용)
+   *  진단지에서는 renderers/diagnostic.js 가 num1·dvsr 값을 읽어 '식 = ____' 밑줄 답칸으로 그리므로 compact 를 두지 않는다. */
   pdfAddSub: {
     grid: 'standard', count: 20,
     render: (data) => ({ kind: 'pdfGrid', pdfType: 'addsub', ...data }),
-    compact: ({ num1, num2, op, ans }) => horizProblem(`${num1} ${op} ${num2}`, numBlank(ans)),
   },
   pdfMulShort: {
     grid: 'standard', count: 15,
     render: (data) => ({ kind: 'pdfGrid', pdfType: 'mul_s', ...data }),
-    compact: ({ num1, num2, ans }) => horizProblem(`${num1} \u00d7 ${num2}`, numBlank(ans)),
   },
   pdfMulLong: {
     grid: 'standard', count: 12,
     render: (data) => ({ kind: 'pdfGrid', pdfType: 'mul_l', ...data }),
-    compact: ({ num1, num2, ans }) => horizProblem(`${num1} \u00d7 ${num2}`, numBlank(ans)),
   },
   pdfDiv: {
     grid: 'divgrid', count: 9,
     render: (data) => ({ kind: 'pdfGrid', pdfType: 'div', ...data }),
-    compact: ({ dvsr, dvnd, quot, rem }) => {
-      const ans = rem > 0 ? `${quot} \u2026 ${rem}` : quot;
-      return horizProblem(`${dvnd} \u00f7 ${dvsr}`, numBlank(ans));
-    },
   },
 };

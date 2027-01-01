@@ -65,11 +65,13 @@ function stripAnswerElementsAndTags(html) {
   for (let pass = 0; pass < 2; pass++) {
     cleaned = cleaned.replace(
       /<([a-zA-Z0-9-]+)\b[^>]*\bdata-ans="[^"]*"[^>]*>(?:[^<]|<(?!\/\1\b)[^>]*>[^<]*<\/[^>]+>)*<\/\1>/g,
-      ' ',
+      '',
     );
   }
   // 2) 나머지 HTML/SVG 태그 제거
-  return cleaned.replace(/<[^>]+>/g, ' ');
+  //    태그를 공백이 아니라 빈 문자열로 지운다. 분수 10/12 가 '1012' 한 덩어리로 남아야 '같은 분수' 를 거를 수 있다.
+  //    공백을 넣으면 10, 12 로 쪼개져 쓸 수 있는 수가 금방 바닥나고, 같은 문제가 반복된다.
+  return cleaned.replace(/<[^>]+>/g, '');
 }
 
 function extractProblemNumbers(problem) {
