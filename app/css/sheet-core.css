@@ -1,0 +1,565 @@
+.sheet {
+  width: var(--paper-width);
+  height: var(--paper-height);
+  background: white;
+  padding: 17mm 19mm 18mm;
+  box-shadow: 0 0 18px rgba(28, 37, 54, 0.13);
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30px;
+  page-break-after: always;
+  overflow: hidden;
+}
+
+.sheet:last-child { margin-bottom: 0; }
+
+.sheet-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding-bottom: 9px;
+  border-bottom: 2px solid #2f3640;
+}
+
+.sheet-title-main {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sheet-title-detail {
+  font-size: 11px;
+  font-weight: 500;
+  color: #596579;
+  line-height: 1.25;
+}
+
+.problem-grid {
+  display: grid;
+  flex-grow: 1;
+  min-height: 0;
+  gap: 12px 8px;
+  align-content: stretch;
+}
+
+.problem-grid.standard { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(5, 1fr); }
+.problem-grid.practice { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(5, 1fr); }
+.problem-grid.dense { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(9, 1fr); gap: 6px 5px; }
+.problem-grid.divgrid { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); }
+.problem-grid.concept { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(5, 1fr); gap: 14px 14px; }
+.problem-grid.wide { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); gap: 16px 16px; }
+
+.problem-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 8px;
+  position: relative;
+}
+
+.problem-grid[data-layout-mode="spacious"] {
+  align-content: stretch;
+}
+
+.problem-grid[data-layout-mode="spacious"] .problem-item {
+  justify-content: flex-start;
+  padding-top: 8px;
+}
+
+.problem-num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid #5a6578;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: #5a6578;
+  background: white;
+}
+
+.calc-wrapper { display: flex; align-items: center; margin-top: 12px; }
+
+.calc-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: calc(22px * var(--font-scale, 1));
+  letter-spacing: 2px;
+  min-width: calc(90px * var(--font-scale, 1));
+  padding: 4px 10px;
+  position: relative;
+  background: white;
+}
+
+.row { width: 100%; text-align: right; line-height: 1.35; }
+
+.operator-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  border-bottom: 2px solid #2f3640;
+  margin-bottom: 6px;
+}
+
+.calc-ans {
+  height: calc(28px * var(--font-scale, 1));
+  text-align: right;
+  width: 100%;
+  font-weight: 700;
+  visibility: hidden;
+}
+
+.answers-shown .calc-ans { visibility: visible; color: #e74c3c; }
+
+.ldiv-table {
+  margin-top: 22px;
+  border-collapse: collapse;
+  font-size: calc(22px * var(--font-scale, 1));
+}
+
+.ldiv-q-box {
+  display: inline-block;
+  min-width: 56px;
+  text-align: right;
+  border-bottom: 2px solid #555;
+  padding: 2px 6px;
+}
+
+.ldiv-dvsr-td {
+  text-align: right;
+  padding-right: 4px;
+  padding-top: 4px;
+  vertical-align: middle;
+}
+
+.ldiv-dvnd-td {
+  border-top: 2px solid #2f3640;
+  border-left: 2px solid #2f3640;
+  padding: 4px 12px 4px 6px;
+}
+
+.horiz-box,
+.frac-row,
+.concept-layout,
+.relation-layout,
+.shape-layout {
+  width: 100%;
+  text-align: center;
+  margin-top: 14px;
+}
+
+.horiz-box,
+.frac-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: calc(5px * var(--font-scale, 1));
+  padding: 0 3px;
+}
+
+.horiz-box {
+  font-size: calc(20px * var(--font-scale, 1));
+  line-height: 1.35;
+}
+
+.frac-row {
+  gap: calc(8px * var(--font-scale, 1));
+}
+
+/* 두 줄 문항 (위: 주어진 식, 아래: 어림셈·검산·곱셈식 이용 등 빈칸 줄) */
+/* horiz-box 와 같은 글자 크기. horiz-box 클래스를 쓰지 않는 까닭: 한 줄짜리만 허용하는
+   자동 맞춤 검사(hasWrappedHorizontalProblem)가 두 줄 문항을 '줄바꿈됨'으로 오판함 */
+.stack-box {
+  width: 100%;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(6px * var(--font-scale, 1));
+  font-size: calc(20px * var(--font-scale, 1));
+  line-height: 1.35;
+  padding: 0 3px;
+}
+
+.stack-box .stack-main,
+.stack-box .stack-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 줄바꿈 대신 넘침으로 두어, 자동 맞춤이 열 수를 줄이게 함 */
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: calc(5px * var(--font-scale, 1));
+}
+
+.stack-box .stack-sub {
+  font-size: 0.9em;
+}
+
+.problem-item.frac-mul-row .frac-row,
+.problem-item.frac-mul-step .frac-step-flow,
+.problem-item.frac-mul-step .concept-answer {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+/* 가르기 다이어그램 (원본 PoC 스타일 — 위 숫자 + 가지 SVG + 두 작은 박스) */
+.split-container {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1;
+}
+.split-target-num {
+  font-size: inherit;
+  margin-bottom: 2px;
+}
+.split-line-svg {
+  width: calc(var(--write-box-size) + var(--write-box-size) + (14px * var(--font-scale, 1)));
+  height: 1em;
+}
+.bottom-boxes {
+  display: flex;
+  justify-content: space-between;
+  width: calc(var(--write-box-size) + var(--write-box-size) + (14px * var(--font-scale, 1)));
+  margin-top: 2px;
+}
+/* 가지 끝 두 수의 자리 — 최종 정답 칸과 같은 크기의 실제 쓰기 칸. */
+.small-box {
+  width: var(--write-box-size);
+  height: var(--write-box-size);
+  border: 2px solid #666;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  font-size: calc(22px * var(--font-scale, 1));
+}
+.small-box-answer {
+  font-weight: 600;
+}
+/* 박스 안 정답 가시성은 전역 [data-ans] 규칙이 처리 */
+
+.dense .horiz-box { margin-top: 8px; font-size: calc(16px * var(--font-scale, 1)); gap: 4px; }
+
+/* 크기가 같은 분수 찾기: 위 = 빈칸 식, 아래 = 보기 상자 */
+.equiv-choice {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(8px * var(--font-scale, 1));
+}
+
+.equiv-choice-main,
+.equiv-choice-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: calc(8px * var(--font-scale, 1));
+}
+
+.equiv-choice-box {
+  gap: calc(4px * var(--font-scale, 1));
+  padding: 4px 8px;
+  border: 1px dashed #999;
+  border-radius: 6px;
+}
+
+.equiv-choice-box .frac-d { font-size: calc(16px * var(--font-scale, 1)); }
+
+/* 자연수 혼합계산 계산 과정: '=' 를 세로로 맞춰 한 줄에 한 단계씩 */
+.mixed-calc-step {
+  width: fit-content;
+  margin: 14px auto 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: center;
+  column-gap: calc(6px * var(--font-scale, 1));
+  row-gap: calc(5px * var(--font-scale, 1));
+  font-size: calc(18px * var(--font-scale, 1));
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.mixed-calc-row {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(5px * var(--font-scale, 1));
+}
+
+.concept-layout,
+.relation-layout,
+.shape-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 문제 컨테이너는 배치만 담당한다. 인쇄 효율을 위해 카드형 회색 구획을 두지 않는다. */
+.concept-card,
+.relation-card,
+.shape-card {
+  width: 100%;
+  border: 0 solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.concept-question,
+.relation-question,
+.shape-question {
+  font-size: calc(16px * var(--font-scale, 1));
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.concept-answer,
+.shape-answer {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: calc(16px * var(--font-scale, 1));
+}
+
+.model-count-card .concept-question,
+.base-ten-count-card .concept-question {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.model-count-card .concept-answer,
+.base-ten-count-card .concept-answer {
+  margin-top: 12px;
+}
+
+.model-count-card .num-blank,
+.base-ten-count-card .num-blank {
+  min-width: var(--model-answer-box-min-width);
+  min-height: var(--model-answer-box-height);
+  padding: 0 0.9em;
+  border: 2px solid #555;
+  border-radius: 8px;
+  font-size: calc(18px * var(--font-scale, 1));
+}
+
+.group-mul-card {
+  width: 100%;
+  min-height: calc(96px * var(--font-scale, 1));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(12px * var(--font-scale, 1));
+}
+
+.group-mul-picture {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(6px * var(--font-scale, 1));
+}
+
+.group-mul-set {
+  display: inline-grid;
+  grid-template-columns: repeat(var(--group-cols), calc(7px * var(--font-scale, 1)));
+  gap: calc(3px * var(--font-scale, 1));
+  padding: calc(5px * var(--font-scale, 1));
+  border: 1.5px solid #8b98a8;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.group-mul-dot {
+  width: calc(7px * var(--font-scale, 1));
+  height: calc(7px * var(--font-scale, 1));
+  border-radius: 50%;
+  background: #2f3640;
+}
+
+.group-mul-answer-line {
+  min-width: calc(120px * var(--font-scale, 1));
+  min-height: calc(26px * var(--font-scale, 1));
+  border-bottom: 2px solid #555;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 calc(10px * var(--font-scale, 1));
+  font-size: calc(16px * var(--font-scale, 1));
+  line-height: 1.2;
+}
+
+.base-ten-model {
+  --base-ten-cell: calc(6.2px * var(--font-scale, 1));
+  --base-ten-one-size: calc(11px * var(--font-scale, 1));
+  --base-ten-thousand-width: calc(33px * var(--font-scale, 1));
+  --base-ten-thousand-height: calc(31px * var(--font-scale, 1));
+  --base-ten-hundred-size: calc(34px * var(--font-scale, 1));
+  --base-ten-rod-width: calc(14px * var(--font-scale, 1));
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8px * var(--font-scale, 1));
+  min-height: calc(92px * var(--font-scale, 1));
+  max-width: 100%;
+}
+
+.base-ten-row {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: calc(12px * var(--font-scale, 1));
+  max-width: 100%;
+}
+
+.base-ten-large-row {
+  align-items: center;
+}
+
+.base-ten-small-row {
+  align-items: flex-end;
+}
+
+.base-ten-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: center;
+  gap: calc(4px * var(--font-scale, 1));
+}
+
+.base-ten-thousands {
+  max-width: calc((var(--base-ten-thousand-width) * 5) + (6px * var(--font-scale, 1) * 4));
+  gap: calc(6px * var(--font-scale, 1));
+  padding: calc(3px * var(--font-scale, 1)) calc(4px * var(--font-scale, 1)) 0 0;
+}
+
+.base-ten-thousand {
+  width: var(--base-ten-thousand-width);
+  height: var(--base-ten-thousand-height);
+  display: block;
+  overflow: visible;
+}
+
+.base-ten-thousand-front,
+.base-ten-thousand-top,
+.base-ten-thousand-side {
+  stroke: #2f3640;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.base-ten-thousand-front { fill: #fff; }
+.base-ten-thousand-top { fill: #f7f8fa; }
+.base-ten-thousand-side { fill: #eceff3; }
+
+.base-ten-thousand-edge,
+.base-ten-thousand-grid {
+  stroke: #2f3640;
+  vector-effect: non-scaling-stroke;
+}
+
+.base-ten-thousand-edge { stroke-width: 1.4; }
+.base-ten-thousand-grid { stroke-width: 0.8; opacity: 0.65; }
+
+.base-ten-hundreds {
+  max-width: calc((var(--base-ten-hundred-size) * 5) + (4px * var(--font-scale, 1) * 4));
+}
+
+.base-ten-hundred {
+  width: var(--base-ten-hundred-size);
+  height: var(--base-ten-hundred-size);
+  border: 1.5px solid #2f3640;
+  background-image:
+    linear-gradient(#2f3640 1px, transparent 1px),
+    linear-gradient(90deg, #2f3640 1px, transparent 1px);
+  background-size: 10% 10%;
+  background-position: -1px -1px;
+  background-color: white;
+  box-sizing: border-box;
+}
+
+.base-ten-rods {
+  align-items: flex-end;
+  gap: calc(4px * var(--font-scale, 1));
+  max-width: calc((var(--base-ten-rod-width) * 5) + (4px * var(--font-scale, 1) * 4));
+}
+
+.base-ten-rod {
+  display: inline-grid;
+  grid-template-rows: repeat(10, var(--base-ten-cell));
+  width: var(--base-ten-rod-width);
+  border: 1.5px solid #2f3640;
+  background: white;
+  box-sizing: border-box;
+}
+
+.base-ten-rod-cell:not(:last-child) {
+  border-bottom: 1px solid #2f3640;
+}
+
+.base-ten-ones {
+  max-width: calc((var(--base-ten-one-size) * 5) + (3px * var(--font-scale, 1) * 4));
+  gap: calc(3px * var(--font-scale, 1));
+  align-content: end;
+}
+
+.base-ten-one {
+  width: var(--base-ten-one-size);
+  height: var(--base-ten-one-size);
+  border: 1.5px solid #2f3640;
+  background: white;
+  box-sizing: border-box;
+}
+
+.small-note {
+  font-size: 12px;
+  color: #6c7890;
+  line-height: 1.35;
+}
+
+.lcd-process-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6px * var(--font-scale, 1));
+  margin-top: 6px;
+  font-size: calc(14px * var(--font-scale, 1));
+  flex-wrap: wrap;
+}
+
+.lcd-label {
+  background: #e8f0fe;
+  color: #1a73e8;
+  padding: 1px 8px;
+  border-radius: 8px;
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 500;
+  white-space: nowrap;
+}

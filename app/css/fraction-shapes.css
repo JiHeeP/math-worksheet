@@ -1,0 +1,528 @@
+.frac-two-col {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 10px;
+}
+
+.frac-col-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frac-col-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 1.5px dashed #d7dee8;
+  padding-left: 10px;
+}
+
+.frac-step-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-size: calc(15px * var(--font-scale, 1));
+  line-height: 1.6;
+}
+
+.frac-step-rows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(3px * var(--font-scale, 1));
+  font-size: calc(14px * var(--font-scale, 1));
+  line-height: 1.25;
+}
+
+.frac-step-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: calc(4px * var(--font-scale, 1));
+  max-width: 100%;
+}
+
+.problem-item.mixed-separate-step .concept-layout {
+  --write-box-size: calc(22px * var(--font-scale, 1));
+  --frac-box-height: calc(20px * var(--font-scale, 1));
+  margin-top: 0;
+  gap: 0;
+  align-items: stretch;
+}
+
+.problem-item.mixed-separate-step .frac-step-rows {
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 24px;
+  gap: calc(1px * var(--font-scale, 1));
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.05;
+}
+
+.problem-item.mixed-separate-step .frac-step-row {
+  justify-content: flex-start;
+  gap: calc(2px * var(--font-scale, 1));
+}
+
+.problem-item.mixed-separate-step .frac-d,
+.problem-item.mixed-separate-step .mixed-d .whole,
+.problem-item.mixed-separate-step .op-txt,
+.problem-item.mixed-separate-step .eq-txt {
+  font-size: calc(14px * var(--font-scale, 1));
+}
+
+.problem-item.mixed-separate-step .frac-d .ft,
+.problem-item.mixed-separate-step .frac-d .fb {
+  min-width: 16px;
+  padding: 0 4px;
+}
+
+.problem-item.mixed-separate-step .frac-step-rows .num-blank {
+  border-width: 1.5px;
+  border-radius: 6px;
+  font-size: calc(15px * var(--font-scale, 1));
+}
+
+.problem-item.mixed-separate-step .frac-blank {
+  font-size: calc(15px * var(--font-scale, 1));
+}
+
+.problem-item.mixed-separate-step .frac-blank .fb-top,
+.problem-item.mixed-separate-step .frac-blank .fb-bot {
+  border-width: 1.5px;
+  border-radius: 6px;
+}
+
+.problem-item.mixed-separate-step .frac-blank .fb-line {
+  height: 1.5px;
+  margin: calc(1px * var(--font-scale, 1)) 0;
+}
+
+.problem-item.frac-mul-step .concept-layout {
+  margin-top: 0;
+  gap: 0;
+}
+
+.problem-item.frac-mul-step .frac-step-flow {
+  line-height: 1.35;
+}
+
+/* 여러 줄 풀이의 각 줄. 기본은 한 줄 흐름에 녹아 있음 */
+.frac-step-line {
+  display: contents;
+}
+
+/* 분수의 곱셈 계산 과정이 2열로 배치될 때: 줄을 세로로 쌓고 빈칸을 작게 */
+.problem-grid[data-cols="2"] .problem-item.frac-mul-step .concept-layout {
+  --write-box-size: calc(22px * var(--font-scale, 1));
+  --frac-box-height: calc(20px * var(--font-scale, 1));
+  align-items: stretch;
+}
+
+.problem-grid[data-cols="2"] .problem-item.frac-mul-step .frac-step-flow {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-left: 24px;
+  gap: calc(2px * var(--font-scale, 1));
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.2;
+}
+
+.problem-grid[data-cols="2"] .problem-item.frac-mul-step .frac-step-line {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4px * var(--font-scale, 1));
+  white-space: nowrap;
+}
+
+.problem-grid[data-cols="2"] .problem-item.frac-mul-step .frac-d,
+.problem-grid[data-cols="2"] .problem-item.frac-mul-step .mixed-d .whole,
+.problem-grid[data-cols="2"] .problem-item.frac-mul-step .op-txt,
+.problem-grid[data-cols="2"] .problem-item.frac-mul-step .eq-txt {
+  font-size: calc(14px * var(--font-scale, 1));
+}
+
+.problem-grid[data-cols="2"] .problem-item.frac-mul-step .frac-d .ft,
+.problem-grid[data-cols="2"] .problem-item.frac-mul-step .frac-d .fb {
+  min-width: 16px;
+  padding: 0 4px;
+}
+
+.problem-grid[data-cols="2"] .problem-item.frac-mul-step .num-blank {
+  border-width: 1.5px;
+  border-radius: 6px;
+  font-size: calc(15px * var(--font-scale, 1));
+}
+
+.problem-grid[data-cols="2"] .problem-item.frac-mul-step .frac-blank {
+  font-size: calc(15px * var(--font-scale, 1));
+}
+
+.problem-grid[data-cols="2"] .problem-item.frac-mul-step .frac-blank .fb-top,
+.problem-grid[data-cols="2"] .problem-item.frac-mul-step .frac-blank .fb-bot {
+  border-width: 1.5px;
+  border-radius: 6px;
+}
+
+.frac-d {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  font-size: calc(18px * var(--font-scale, 1));
+  min-width: 30px;
+}
+
+.frac-d .ft {
+  padding: 1px 8px;
+  border-bottom: 1.5px solid #2f3640;
+  min-width: 20px;
+  text-align: center;
+}
+
+.frac-d .fb {
+  padding: 1px 8px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.mixed-d {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.mixed-d .whole {
+  font-size: calc(18px * var(--font-scale, 1));
+  font-weight: 500;
+}
+
+.op-txt,
+.eq-txt { font-size: calc(18px * var(--font-scale, 1)); }
+
+/* 정답 입력 자리 — 학생이 답을 쓰는 슬롯. 테두리로 시각적 표시. */
+.num-blank,
+.text-blank,
+.table-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--write-box-size);
+  padding: 0 calc(8px * var(--font-scale, 1));
+  border: 1.5px solid #666;
+  border-radius: 6px;
+  background: white;
+  vertical-align: middle;
+  font-size: calc(16px * var(--font-scale, 1));
+  font-weight: 500;
+}
+
+.num-blank { min-width: var(--write-box-size); }
+.frac-step-flow .num-blank,
+.frac-step-rows .num-blank,
+.origin-equation-row .num-blank {
+  min-width: var(--write-box-size);
+  width: var(--write-box-size);
+  min-height: var(--write-box-size);
+  height: var(--write-box-size);
+  padding: 0;
+  border: 2px solid #666;
+  border-radius: 8px;
+  font-size: calc(22px * var(--font-scale, 1));
+}
+.text-blank { min-width: calc(62px * var(--font-scale, 1)); }
+.table-blank { min-width: calc(34px * var(--font-scale, 1)); padding: calc(2px * var(--font-scale, 1)) calc(8px * var(--font-scale, 1)); }
+
+/* 비교 기호(<,=,>) 등 자리 — 학생이 기호를 쓰는 동그란 슬롯. */
+.sym-blank {
+  width: var(--symbol-box-size);
+  height: var(--symbol-box-size);
+  border: 1.5px solid #666;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(16px * var(--font-scale, 1));
+  background: white;
+}
+
+.frac-blank {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--write-box-size);
+  vertical-align: middle;
+  font-size: calc(22px * var(--font-scale, 1));
+}
+
+.frac-blank .fb-top,
+.frac-blank .fb-bot {
+  width: 100%;
+  min-width: 100%;
+  height: var(--frac-box-height);
+  padding: 0;
+  border: 2px solid #666;
+  border-radius: 8px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: inherit;
+  line-height: 1;
+}
+
+.frac-blank .fb-line {
+  width: 100%;
+  height: 2px;
+  background: #444;
+  margin: calc(2px * var(--font-scale, 1)) 0;
+}
+
+.div-method {
+  font-size: calc(16px * var(--font-scale, 1));
+}
+
+.div-method-split {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: calc(14px * var(--font-scale, 1));
+  width: 100%;
+}
+
+.div-method-left {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.div-method-workspace {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: calc(70px * var(--font-scale, 1));
+}
+
+.div-method-right {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-left: 1.5px dashed #d7dee8;
+  padding-left: calc(12px * var(--font-scale, 1));
+  min-width: calc(92px * var(--font-scale, 1));
+}
+
+.div-method-answer-label {
+  font-size: calc(13px * var(--font-scale, 1));
+  font-weight: 600;
+  color: #2f3640;
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+
+.div-method-answer-box .num-blank {
+  min-width: calc(70px * var(--font-scale, 1));
+  font-size: calc(18px * var(--font-scale, 1));
+}
+
+.div-method-title {
+  font-size: calc(14px * var(--font-scale, 1));
+  font-weight: 600;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.div-method-row {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.div-method-paren {
+  font-size: calc(18px * var(--font-scale, 1));
+  margin-right: 2px;
+}
+
+.div-method-values {
+  display: flex;
+  gap: calc(16px * var(--font-scale, 1));
+  padding: 3px calc(10px * var(--font-scale, 1));
+  border-bottom: 2px solid #333;
+  min-width: calc(100px * var(--font-scale, 1));
+  justify-content: center;
+  font-weight: 600;
+}
+
+.relation-table {
+  margin: 4px auto 0;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.relation-table th,
+.relation-table td {
+  border: 1.5px solid #6b7788;
+  padding: 6px 8px;
+  min-width: 48px;
+  text-align: center;
+}
+
+.relation-table th {
+  background: #f6f8fb;
+  font-weight: 700;
+}
+
+.shape-svg {
+  width: 150px;
+  height: 96px;
+  overflow: visible;
+}
+
+.shape-svg text {
+  font-family: 'Noto Sans KR', sans-serif;
+  fill: #2f3640;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.shape-svg .outline {
+  fill: #f6fbff;
+  stroke: #2f3640;
+  stroke-width: 2;
+}
+
+.shape-svg .guide {
+  stroke: #6b7788;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  fill: none;
+}
+
+.shape-svg .grid-line {
+  stroke: #c9d4e2;
+  stroke-width: 1;
+}
+
+.shape-svg .grid-fill {
+  fill: #e8f3ff;
+  stroke: #94b9df;
+  stroke-width: 1;
+}
+
+.shape-svg .frac-label {
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.shape-svg .frac-label-line,
+.shape-svg .bracket {
+  stroke: #2f3640;
+  stroke-width: 1;
+  fill: none;
+}
+
+.shape-svg .area-base {
+  fill: #ffffff;
+}
+
+.shape-svg .area-line {
+  stroke: #8fa3ba;
+  stroke-width: 0.8;
+}
+
+.shape-svg .area-unit-line {
+  stroke: #2f3640;
+  stroke-width: 1.2;
+}
+
+.shape-svg .area-outline {
+  fill: none;
+  stroke: #2f3640;
+  stroke-width: 1.6;
+}
+
+/* (대분수)×(대분수) 잔눈금·가분수 길이 호 (점선) */
+.shape-svg .area-dash-line {
+  stroke: #6b7788;
+  stroke-width: 0.7;
+  stroke-dasharray: 2 1.6;
+}
+
+.shape-svg .area-arc {
+  fill: none;
+  stroke: #4a90c8;
+  stroke-width: 0.9;
+  stroke-dasharray: 2 1.6;
+}
+
+/* 학생이 이어 그릴 수 있는 점선 눈금 (정답 보기에서는 숨김) */
+.shape-svg .area-guide-line {
+  stroke: #9fb0c4;
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2;
+}
+
+/* 정답 보기에서만 나타나는 완성 그림 요소 */
+.shape-svg .area-answer { display: none; }
+.answers-shown .shape-svg .area-answer { display: inline; }
+.answers-shown .shape-svg .area-guide { display: none; }
+
+/* 분수의 곱셈 넓이 모델 학습지 */
+.problem-item.frac-area-model .shape-layout {
+  margin-top: 6px;
+  gap: 4px;
+  /* 마지막 줄 빈칸의 정렬 오차(1~2px)가 넘침으로 잡히지 않도록 여유 */
+  padding-bottom: 8px;
+}
+
+.problem-item.frac-area-model .shape-svg {
+  /* 학생이 직접 선을 긋고 색칠하므로 기본 도형보다 크게 */
+  width: 200px;
+  height: 130px;
+}
+
+/* (대분수)×(대분수): 4문항/장이므로 그림을 크게, 빈칸은 2단 풀이와 같은 크기로 */
+.problem-item.frac-area-model-mixed .shape-layout {
+  --write-box-size: calc(24px * var(--font-scale, 1));
+  --frac-box-height: calc(22px * var(--font-scale, 1));
+}
+
+/* 분자끼리 곱한 값(최대 세 자리)을 쓸 칸은 넓게 */
+.problem-item.frac-area-model-mixed .blank-wide .num-blank {
+  width: calc(var(--write-box-size) * 1.8);
+}
+
+.problem-item.frac-area-model .area-model-svg {
+  width: 242px;
+  height: 198px;
+}
+
+.problem-item.frac-area-model .shape-answer {
+  margin-top: 2px;
+  font-size: calc(15px * var(--font-scale, 1));
+}
+
+.problem-item.frac-area-model .frac-step-rows {
+  gap: calc(4px * var(--font-scale, 1));
+}
+
+.problem-item.frac-area-model .frac-step-row {
+  gap: calc(4px * var(--font-scale, 1));
+}
+
+.unit-tail { margin-left: 4px; }

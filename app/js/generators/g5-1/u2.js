@@ -2,22 +2,7 @@
 
 import { rand, randChoice, gcd, lcm, factorsOf, multiplesOf, josa } from '../../utils.js';
 import { numBlank, multiBlank } from '../../helpers.js';
-import { horizProblem, conceptProblem } from '../../templates.js';
-
-function resolveGugudanDan(context = {}) {
-  const dan = Number(context.gugudanDan);
-  return dan >= 2 && dan <= 9 ? dan : rand(2, 9);
-}
-
-export function genU2PreMul(context = {}) {
-  const a = resolveGugudanDan(context), b = rand(1, 9);
-  return horizProblem(`${a} \u00d7 ${b}`, numBlank(a * b));
-}
-
-export function genU2PreDiv() {
-  const b = rand(2, 9), q = rand(2, 9);
-  return horizProblem(`${b * q} \u00f7 ${b}`, numBlank(q));
-}
+import { conceptProblem } from '../../templates.js';
 
 export function genU2MainFactorConcept() {
   const n = randChoice([12, 14, 15, 16, 18, 20, 24, 28, 30]);

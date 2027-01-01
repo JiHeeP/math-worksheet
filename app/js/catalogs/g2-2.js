@@ -10,7 +10,7 @@
  * 미구현: 3단원 길이 재기, 4단원 시각과 시간, 5단원 표와 그래프, 6단원 규칙 찾기
  */
 
-import { defineUnit, 차시, 학습지 } from '../catalog.js';
+import { defineUnit, 차시, 학습지 } from '../catalog-builder.js';
 
 import {
   genG22U1ModelToNumber, genG22U1PlaceValue, genG22U1Expanded, genG22U1Compare4d,
@@ -57,6 +57,3 @@ export const meta = {
 };
 
 export const entries = [...u1, ...u2];
-
-export const pdfMap = {};
-export const pdfGenerators = {};

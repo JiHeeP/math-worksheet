@@ -1,5 +1,38 @@
 # 변경 이력
 
+## 2027-01-01: 레이어 정비에서 새로 생긴 문제 3건 수정
+
+- **한 장에 같은 문제 반복**: `sheet-context.js` 중복 검사가 분수를 낱개 숫자로 쪼개 세던 것을 예전처럼 분수 한 덩어리로 비교하게 고침 (약분 등 24종).
+- **(대분수) → (가분수) 난이도**: 분모 범위를 리팩터링 전으로 되돌림 (쉬움 2~6 · 보통 5~12 · 어려움 10~20).
+- **선수학습·수준 진단지 답칸**: 세로셈 문항의 답칸을 네모에서 밑줄로 되돌림 (`T.pdf*` 의 `compact` 삭제). 글자 '크게' 이상에서 넘치던 문제도 해결.
+
+## 2026-12-31: 레이어 구조 정비 (1~4단계 일괄 리팩터링)
+
+빌드 도구 없는 순수 HTML/CSS/ES Modules 구조와 `app/` 정적 배포 구성을 그대로 유지하면서, 12개 학기(444종 학습지·진단지) 규모에 맞게 레이어 경계와 모듈 구조를 정비.
+
+### 1단계: 순환 참조 제거 · 캐시 안전화 · 검증 자동화
+- **카탈로그 빌더 분리**: `catalog.js` 에서 빌더 DSL(`defineUnit`, `선수학습`, `선수복제`, `차시`, `학습지`, `진단지`, `수준진단지`, `ext`, `unitRef`, `sheetRef`)을 `app/js/catalog-builder.js` 로 분리. `catalog-builder.js ← catalogs/g*.js ← catalog.js` 단방향 의존성으로 순환 import 12건 → **0건** 해소.
+- **캐시 무효화 개선**: `vercel.json` 에 `/js/(.*)`, `/css/(.*)` `Cache-Control: public, max-age=0, must-revalidate` 헤더 추가. `worksheet.html` 의 수동 `?v=` 쿼리 제거.
+- **검증 스크립트 편입**: `scripts/audit.mjs`(카탈로그·순환 import·역방향 학년 의존성·스냅샷 비교) 및 `scripts/validate.mjs`(전 학습지 무작위 회귀 검증) 레포 편입.
+- **중복/임시 파일 정리**: `formatGradeShort` 를 `catalog.js` 로 통합, 미사용 `formatActionTag` 및 루트 임시 테스트 PNG 삭제.
+
+### 2단계: UI 컨트롤러 · 측정 엔진 · 시트 상태 레이어 분리
+- **`app/js/fit-engine.js` 분리**: `app.js` 에 섞여 있던 오프스크린 DOM 측정·오버플로 판정·문항 수 캐시·진단지 블록 피팅 로직(약 260줄) 추출.
+- **`app/js/navigation.js` 분리**: `localStorage` 마지막 선택 기억, URL 해시 라우팅, 선수학습 이동/돌아가기 스택(`jumpBackStack`) 분리.
+- **전역 오염 제거**: `worksheet.html` 하단 버튼 4개의 인라인 `onclick` 을 `addEventListener` 로 전환, `window.generate`/`window.toggleAnswers` 제거. 난이도 컨트롤 바인딩(`bindStageControl`) 통합.
+- **`app/js/sheet-context.js` 분리**: `utils.js` 에서 가변 시트 상태(`sheetContext`, `balancedBlocks`)와 `document.createElement` DOM 의존성을 제거해 `utils.js` 를 100% 순수 함수 모듈로 전환. `resetSheetContext()` 시 `balancedBlocks` 도 함께 초기화.
+
+### 3단계: 거대 단일 파일 도메인별 분할
+- **`helpers.js` 분할**: SVG 도형·넓이 모델을 `app/js/svg-shapes.js` 로 분리(하위 호환 re-export 유지), 순수 수식 계산기 `mixedCalcSteps` 를 `app/js/generators/calc-steps.js` 로 이동.
+- **`renderers.js` 분할**: `renderers/sheet.js`(일반 시트), `renderers/diagnostic.js`(선수학습·수준 진단지·판정표), `renderers/vertical-grid.js`(자연수·소수 세로셈 격자) + `renderers.js` 파사드.
+- **`templates.js` 분할**: `templates/primitives.js`, `templates/arithmetic.js`, `templates/decimal.js`, `templates/fraction.js`, `templates/fraction-focus.js`, `templates/mul-principle.js` + `templates.js` 파사드.
+- **`worksheet.css` 분할**: 2,422줄 단일 CSS 를 원본 cascade 순서 그대로 7개 파일(`controls.css`, `sheet-core.css`, `fraction-shapes.css`, `origin-decimal.css`, `diagnostic.css`, `special-practice.css`, `print-responsive.css`)로 분할하고 `worksheet.css` 에서 `@import`.
+
+### 4단계: PDF 파이프라인 단일화 · 제너레이터 소유권 정리 · 순수 데이터화
+- **PDF 레일 통합**: 12개 카탈로그의 `pdfMap`/`pdfGenerators` 및 6개 `PDF_GENERATORS_*` 래퍼, `catalog.js` 의 `isPdfWorksheet`/`getPdfOpType`, `renderers/sheet.js` 의 이중 분기 제거. 세로셈 격자를 `T.pdfAddSub`/`T.pdfMulShort`/`T.pdfMulLong`/`T.pdfDiv` 템플릿과 `layout.js` 프리셋(`pdfAdd2d`, `pdfDiv3d2d` 등)으로 완전 통합.
+- **저학년 소유권 복원**: `g2-1`·`g3-1`·`g3-2`·`g4-1` 이 상위 학년 `generators/g5-1/*` 를 역방향 import 하던 구조를 `generators/common/arithmetic.js`, `generators/g3-1/u5.js`, `generators/g3-2/u5.js` 로 정리(역방향 의존성 **0건**). 5-1 `[선수학습]` 항목도 `선수복제()` 로 통일(함께 5-1 곱셈구구 단 선택 배열 미반영 버그 해결).
+- **순수 데이터화**: `generators/g2-1/u3.js` 의 인라인 HTML(`verticalPracticeProblem`, `borrowPractice2Problem`)을 `T.verticalSplitPractice`/`T.borrowPracticeV2` 템플릿으로 승격하고, `g2-1/u3.js` 와 `g5-1/u1.js` 를 100% 순수 데이터 생성기로 전환.
+
 ## 2026-12-26: 5-1 '크기가 같은 분수 찾기' 정답 오류 수정
 
 - 분자·분모가 모두 빈칸이라 답이 여러 개인데 정답은 하나만 나오던 문제. **보기 4개 중 크기가 같은 분수 1개를 찾아 쓰는** 문항으로 바꿔 답이 하나로 정해진다 (`T.equivFracChoice`). ID 는 그대로.

@@ -1,0 +1,47 @@
+@media print {
+  @page { size: A4; margin: 0; }
+
+  body {
+    display: block;
+    background: none;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .controls { display: none !important; }
+
+  .sheet {
+    box-shadow: none;
+    margin: 0;
+    page-break-after: always;
+    break-inside: avoid;
+  }
+
+  .sheet:last-child { page-break-after: auto; }
+  /* 정답을 끄면 판정표 쪽이 숨겨지므로, 그 앞 쪽 뒤에 빈 페이지가 생기지 않게 */
+  #sheets-container:not(.answers-shown) .sheet:has(+ .diagnostic-judge-sheet:last-child) { page-break-after: auto; }
+}
+
+@media screen and (max-width: 980px) {
+  .cv-head, .cv-sec, .cv-foot { padding-left: 16px; padding-right: 16px; }
+  .cv-title { font-size: 15px; }
+  .cv-row > .f:not(.f-grow) { flex: 1 1 140px; }
+  .cv-row > .f select { width: 100%; }
+  #unitSelect,
+  #worksheetSelect { min-width: 0; width: 100%; }
+  .controls .f-body { flex-wrap: wrap; }
+  .jump-select { max-width: none; flex: 1 1 100%; }
+  .controls .f-body #worksheetSelect { flex: 1 1 100%; }
+}
+
+@media screen and (max-width: 850px) {
+  .sheet {
+    transform: scale(0.55);
+    transform-origin: top center;
+    margin-bottom: -500px;
+  }
+
+  .sheet:last-child { margin-bottom: 0; }
+}

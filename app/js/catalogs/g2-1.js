@@ -4,14 +4,14 @@
  * 2학년 1학기 카탈로그
  *
  * 3단원 덧셈과 뺄셈:
- *  - 가로셈 (받아올림/내림 단계별 학습) — 자체 generator
- *  - 세로셈 (혼합) — 5-1 선수학습용 PDF generator (add_2d, sub_2d) 재사용
- *    교과서가 2-1에서 두 자리 덧·뺄셈을 세로셈 표준으로 가르침.
+ *  - 순수 데이터 생성기(generators/g2-1/u3.js) + 템플릿(T.horizontal / T.vertical /
+ *    T.verticalSplitPractice / T.borrowPracticeV2 / T.pdfAddSub) 조합
  *
  * 미구현 단원: 2단원 여러가지도형, 4단원 길이 재기, 5단원 분류하기
  */
 
-import { defineUnit, 차시, 학습지, unitRef } from '../catalog.js';
+import { defineUnit, 차시, 학습지, unitRef } from '../catalog-builder.js';
+import { T } from '../templates.js';
 
 import {
   genG21U1ModelToNumber, genG21U1HundredsTensOnes, genG21U1Expanded, genG21U1BeforeAfter, genG21U1Compare3d,
@@ -19,22 +19,15 @@ import {
 
 import {
   genG21U3Add2d2dNoCarry, genG21U3Add2d2dSingle, genG21U3Add2d2dDouble, genG21U3Add2d2dMix,
-  genG21U3Add2d2dSinglePractice, genG21U3Add2d2dSingleVertical,
-  genG21U3Add2d2dDoubleVertical, genG21U3Add2d2dMixVertical,
   genG21U3Sub2d2dNoBorrow, genG21U3Sub2d2dBorrow, genG21U3Sub2d2dMix,
-  genG21U3Sub2d2dBorrowPractice, genG21U3Sub2d2dBorrowPractice2,
-  genG21U3Sub2d2dBorrowVertical, genG21U3Sub2d2dMixVertical,
-  genG21U3Sub2d1dBorrow, genG21U3Sub2d1dBorrowPractice, genG21U3Sub2d1dBorrowPractice2,
-  genG21U3Sub2d1dBorrowVertical,
-  genG21U3Mix2dAll,
+  genG21U3Sub2d1dBorrow, genG21U3Mix2dAll,
 } from '../generators/g2-1/u3.js';
 
 import {
   genG21U6RepeatedAdd, genG21U6GroupsToMul, genG21U6MulBasic,
 } from '../generators/g2-1/u6.js';
 
-// 5-1 선수학습으로 쓰던 두 자리 덧/뺄셈 generator 를 본단원에서도 재사용
-import { genU1PreAdd2d, genU1PreSub2d, PDF_GENERATORS_U1 } from '../generators/g5-1/u1.js';
+import { genAdd2dGrid, genSub2dGrid } from '../generators/common/arithmetic.js';
 
 const GRADE_ID = 'g2-1';
 
@@ -52,105 +45,105 @@ const u1 = defineUnit(GRADE_ID, 'u1', '세자리수', [
 
 const u3 = defineUnit(GRADE_ID, 'u3', '덧셈과 뺄셈', [
   차시('1~2차시 두 자리 덧셈 원본 연습형', { grid: 'practice', count: 15 }, [
-    학습지('두 자리 수 + 두 자리 수(받아올림) - 연습', genG21U3Add2d2dSinglePractice, {
+    학습지('두 자리 수 + 두 자리 수(받아올림) - 연습', T.verticalSplitPractice, genG21U3Add2d2dSingle, {
       id: 'u3_main_2d2d_carry_prac',
       prereqs: [unitRef('g1-2', 'u7')],
     }),
   ]),
   차시('1차시 (두 자리) + (두 자리), 받아올림 없음', { grid: 'standard', count: 20 }, [
-    학습지('두 자리 + 두 자리 (받아올림 없음)', genG21U3Add2d2dNoCarry, {
+    학습지('두 자리 + 두 자리 (받아올림 없음)', T.horizontal, genG21U3Add2d2dNoCarry, {
       id: 'u3_main_add_no_carry',
       prereqs: [unitRef('g1-2', 'u4')],
     }),
   ]),
   차시('2차시 (두 자리) + (두 자리), 받아올림 1회', { grid: 'standard', count: 20 }, [
-    학습지('두 자리 수 + 두 자리 수(받아올림)', genG21U3Add2d2dSingleVertical, {
+    학습지('두 자리 수 + 두 자리 수(받아올림)', T.vertical, genG21U3Add2d2dSingle, {
       id: 'u3_main_2d2d_carry_vertical',
       prereqs: [unitRef('g1-2', 'u7')],
     }),
-    학습지('두 자리 + 두 자리 (받아올림 1회)', genG21U3Add2d2dSingle, {
+    학습지('두 자리 + 두 자리 (받아올림 1회)', T.horizontal, genG21U3Add2d2dSingle, {
       id: 'u3_main_add_single',
       prereqs: [unitRef('g1-2', 'u7')],
     }),
   ]),
   차시('3차시 (두 자리) + (두 자리), 받아올림 2회', { grid: 'standard', count: 20 }, [
-    학습지('두 자리 수 + 두 자리 수(받아올림 2번)', genG21U3Add2d2dDoubleVertical, {
+    학습지('두 자리 수 + 두 자리 수(받아올림 2번)', T.vertical, genG21U3Add2d2dDouble, {
       id: 'u3_main_2d2d_double_carry_vertical',
     }),
-    학습지('두 자리 + 두 자리 (받아올림 2회)', genG21U3Add2d2dDouble, {
+    학습지('두 자리 + 두 자리 (받아올림 2회)', T.horizontal, genG21U3Add2d2dDouble, {
       id: 'u3_main_add_double',
     }),
   ]),
   차시('4차시 (두 자리) + (두 자리) 혼합', { grid: 'standard', count: 20 }, [
-    학습지('두 자리 수 + 두 자리 수(혼합)', genG21U3Add2d2dMixVertical, {
+    학습지('두 자리 수 + 두 자리 수(혼합)', T.vertical, genG21U3Add2d2dMix, {
       id: 'u3_main_2d2d_add_mix_vertical',
     }),
-    학습지('두 자리 + 두 자리 (혼합)', genG21U3Add2d2dMix, {
+    학습지('두 자리 + 두 자리 (혼합)', T.horizontal, genG21U3Add2d2dMix, {
       id: 'u3_main_add_mix',
     }),
   ]),
-  차시('4차시 (두 자리) + (두 자리) 세로셈', { kind: 'pdf', grid: 'standard', count: 20 }, [
-    학습지('두 자리 + 두 자리 (세로셈)', genU1PreAdd2d, { id: 'u3_main_add_2d_vertical' }),
+  차시('4차시 (두 자리) + (두 자리) 세로셈', { grid: 'standard', count: 20, layout: 'pdfAdd2d' }, [
+    학습지('두 자리 + 두 자리 (세로셈)', T.pdfAddSub, genAdd2dGrid, { id: 'u3_main_add_2d_vertical' }),
   ]),
   차시('5차시 (두 자리) − (한 자리), 받아내림', { grid: 'standard', count: 20 }, [
-    학습지('두 자리 수 - 한 자리 수(받아내림) - 연습', genG21U3Sub2d1dBorrowPractice, {
+    학습지('두 자리 수 - 한 자리 수(받아내림) - 연습', T.verticalSplitPractice, genG21U3Sub2d1dBorrow, {
       id: 'u3_main_2d1d_borrow_prac',
       grid: 'practice',
       count: 15,
       prereqs: [unitRef('g1-2', 'u7')],
     }),
-    학습지('두 자리 수 - 한 자리 수(받아내림) - 연습 2', genG21U3Sub2d1dBorrowPractice2, {
+    학습지('두 자리 수 - 한 자리 수(받아내림) - 연습 2', T.borrowPracticeV2, genG21U3Sub2d1dBorrow, {
       id: 'u3_main_2d1d_sub_opt2',
       grid: 'practice',
       count: 15,
       prereqs: [unitRef('g1-2', 'u7')],
     }),
-    학습지('두 자리 수 - 한 자리 수(받아내림)', genG21U3Sub2d1dBorrowVertical, {
+    학습지('두 자리 수 - 한 자리 수(받아내림)', T.vertical, genG21U3Sub2d1dBorrow, {
       id: 'u3_main_2d1d_borrow_vertical',
       prereqs: [unitRef('g1-2', 'u7')],
     }),
-    학습지('두 자리 − 한 자리 (받아내림)', genG21U3Sub2d1dBorrow, {
+    학습지('두 자리 − 한 자리 (받아내림)', T.horizontal, genG21U3Sub2d1dBorrow, {
       id: 'u3_main_sub_2d1d_borrow',
       prereqs: [unitRef('g1-2', 'u7')],
     }),
   ]),
   차시('6차시 (두 자리) − (두 자리), 받아내림 없음', { grid: 'standard', count: 20 }, [
-    학습지('두 자리 − 두 자리 (받아내림 없음)', genG21U3Sub2d2dNoBorrow, {
+    학습지('두 자리 − 두 자리 (받아내림 없음)', T.horizontal, genG21U3Sub2d2dNoBorrow, {
       id: 'u3_main_sub_no_borrow',
       prereqs: [unitRef('g1-2', 'u4')],
     }),
   ]),
   차시('7차시 (두 자리) − (두 자리), 받아내림 있음', { grid: 'standard', count: 20 }, [
-    학습지('두 자리 수 - 두 자리 수(받아내림) - 연습', genG21U3Sub2d2dBorrowPractice, {
+    학습지('두 자리 수 - 두 자리 수(받아내림) - 연습', T.verticalSplitPractice, genG21U3Sub2d2dBorrow, {
       id: 'u3_main_2d2d_borrow_prac',
       grid: 'practice',
       count: 15,
     }),
-    학습지('두 자리 수 - 두 자리 수(받아내림) - 연습 2', genG21U3Sub2d2dBorrowPractice2, {
+    학습지('두 자리 수 - 두 자리 수(받아내림) - 연습 2', T.borrowPracticeV2, genG21U3Sub2d2dBorrow, {
       id: 'u3_main_2d2d_sub_opt2',
       grid: 'practice',
       count: 15,
     }),
-    학습지('두 자리 수 - 두 자리 수(받아내림)', genG21U3Sub2d2dBorrowVertical, {
+    학습지('두 자리 수 - 두 자리 수(받아내림)', T.vertical, genG21U3Sub2d2dBorrow, {
       id: 'u3_main_2d2d_borrow_vertical',
     }),
-    학습지('두 자리 − 두 자리 (받아내림 있음)', genG21U3Sub2d2dBorrow, {
+    학습지('두 자리 − 두 자리 (받아내림 있음)', T.horizontal, genG21U3Sub2d2dBorrow, {
       id: 'u3_main_sub_borrow',
     }),
   ]),
   차시('8차시 (두 자리) − (두 자리) 혼합', { grid: 'standard', count: 20 }, [
-    학습지('두 자리 수 - 두 자리 수(혼합)', genG21U3Sub2d2dMixVertical, {
+    학습지('두 자리 수 - 두 자리 수(혼합)', T.vertical, genG21U3Sub2d2dMix, {
       id: 'u3_main_2d2d_sub_mix_vertical',
     }),
-    학습지('두 자리 − 두 자리 (혼합)', genG21U3Sub2d2dMix, {
+    학습지('두 자리 − 두 자리 (혼합)', T.horizontal, genG21U3Sub2d2dMix, {
       id: 'u3_main_sub_mix',
     }),
   ]),
-  차시('8차시 (두 자리) − (두 자리) 세로셈', { kind: 'pdf', grid: 'standard', count: 20 }, [
-    학습지('두 자리 − 두 자리 (세로셈)', genU1PreSub2d, { id: 'u3_main_sub_2d_vertical' }),
+  차시('8차시 (두 자리) − (두 자리) 세로셈', { grid: 'standard', count: 20, layout: 'pdfAdd2d' }, [
+    학습지('두 자리 − 두 자리 (세로셈)', T.pdfAddSub, genSub2dGrid, { id: 'u3_main_sub_2d_vertical' }),
   ]),
   차시('9차시 두 자리 덧셈과 뺄셈 혼합', { grid: 'standard', count: 20 }, [
-    학습지('두 자리 수 덧셈과 뺄셈 혼합', genG21U3Mix2dAll, { id: 'u3_main_mix_2d_all' }),
+    학습지('두 자리 수 덧셈과 뺄셈 혼합', T.horizontal, genG21U3Mix2dAll, { id: 'u3_main_mix_2d_all' }),
   ]),
 ]);
 
@@ -168,7 +161,6 @@ export const meta = {
   id: GRADE_ID,
   short: '2-1',
   name: '2학년 1학기',
-  // 저학년은 글자를 크게 시작 (학습지를 고를 때 기본값, 사용자가 바꿀 수 있음)
   defaultFontScale: 1.2,
   units: {
     u1: { short: '1단원', name: '세자리수' },
@@ -178,10 +170,3 @@ export const meta = {
 };
 
 export const entries = [...u1, ...u3, ...u6];
-
-export const pdfMap = {
-  'g2-1_u3_main_add_2d_vertical': 'add_2d',
-  'g2-1_u3_main_sub_2d_vertical': 'sub_2d',
-};
-
-export const pdfGenerators = { ...PDF_GENERATORS_U1 };

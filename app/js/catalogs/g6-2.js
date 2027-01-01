@@ -11,7 +11,7 @@
  *         5단원 원의 넓이, 6단원 원기둥,원뿔,구
  */
 
-import { defineUnit, 진단지, 선수학습, 선수복제, 차시, 학습지, unitRef } from '../catalog.js';
+import { defineUnit, 진단지, 선수학습, 선수복제, 차시, 학습지, unitRef } from '../catalog-builder.js';
 import { T } from '../templates.js';
 
 import {
@@ -123,6 +123,3 @@ export const meta = {
 };
 
 export const entries = [...u1, ...u3];
-
-export const pdfMap = {};
-export const pdfGenerators = {};

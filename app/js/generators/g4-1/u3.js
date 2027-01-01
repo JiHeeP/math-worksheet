@@ -9,7 +9,8 @@
  * 무결성: 몫은 1 이상의 자연수, 나머지는 0 이상 나누는 수 미만. 어림셈 답은 나누어떨어지게 만든다.
  */
 
-import { rand, pickBalanced } from '../../utils.js';
+import { rand } from '../../utils.js';
+import { pickBalanced } from '../../sheet-context.js';
 import { numBlank } from '../../helpers.js';
 import { htmlProblem } from '../../templates.js';
 import { roundToUnit } from '../calc-steps.js';
@@ -82,9 +83,3 @@ export function genG41U3DivEstimate() {
       `약 ${numBlank(rn)} ÷ ${numBlank(rd)} = ${numBlank(rn / rd)}`, [`${n}/${d}`]);
   }
 }
-
-export const PDF_GENERATORS_G41_U3 = {
-  mul_3d_tens: () => genG41U3Mul3dTens(),
-  div_by_tens: (i) => genG41U3DivByTens({}, i),
-  div_by_2d_q1: (i) => genG41U3DivBy2dQuot1({}, i),
-};

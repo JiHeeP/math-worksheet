@@ -18,7 +18,8 @@
  * 유형 배분은 pickBalanced 로 문항 번호 기준 반반(또는 4등분)을 보장한다.
  */
 
-import { rand, properFracLimitsForStage, mixedWholeForStage, pickBalanced } from '../../utils.js';
+import { rand, properFracLimitsForStage, mixedWholeForStage } from '../../utils.js';
+import { pickBalanced } from '../../sheet-context.js';
 import {
   genG42U1AddGe1, genG42U1MixedAddCarry,
   genG42U11MinusFrac, genG42U1IntMinusFrac, genG42U1MixedSubBorrow,

@@ -12,7 +12,7 @@
  * 미구현: 3단원 여러가지 모양, 5단원 시계보기와 규칙 찾기
  */
 
-import { defineUnit, 차시, 학습지, sheetRef } from '../catalog.js';
+import { defineUnit, 차시, 학습지, sheetRef } from '../catalog-builder.js';
 import { T } from '../templates.js';
 
 import {
@@ -147,6 +147,3 @@ export const meta = {
 };
 
 export const entries = [...u1, ...u4, ...u6, ...u7];
-
-export const pdfMap = {};
-export const pdfGenerators = {};
