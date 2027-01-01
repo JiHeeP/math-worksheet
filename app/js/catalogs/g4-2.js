@@ -8,7 +8,7 @@
  *   3단원 소수의 덧셈과 뺄셈
  */
 
-import { defineUnit, 차시, 학습지, ext, sheetRef, unitRef } from '../catalog.js';
+import { defineUnit, 차시, 학습지, ext, sheetRef, unitRef } from '../catalog-builder.js';
 import { T, simpleCalc } from '../templates.js';
 
 import {
@@ -185,6 +185,3 @@ export const meta = {
 export const entries = [...u1, ...u3];
 
 /* ── PDF 매핑 (없음) ── */
-
-export const pdfMap = {};
-export const pdfGenerators = {};

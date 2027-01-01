@@ -8,24 +8,24 @@
  * 가져와 defineUnit 으로 묶어주면 됩니다.
  */
 
-import { defineUnit, 진단지, 수준진단지, 선수학습, 차시, 학습지, ext, unitRef, sheetRef } from '../catalog.js';
+import { defineUnit, 진단지, 수준진단지, 선수학습, 선수복제, 차시, 학습지, ext, unitRef, sheetRef } from '../catalog-builder.js';
 import { T, simpleCalc } from '../templates.js';
 
+import * as g21 from './g2-1.js';
+import * as g22 from './g2-2.js';
+import * as g31 from './g3-1.js';
+import * as g32 from './g3-2.js';
+import * as g41 from './g4-1.js';
+
 import {
-  genU1PreAdd2d, genU1PreSub2d, genU1PreMul2d1d, genU1PreDiv2d1d,
-  genU1PreDiv2d1dNoRem, genU1PreDiv2d1dRem,
-  genU1PreAdd, genU1PreSub, genU1PreMul, genU1PreMul3x2, genU1PreDiv,
-  genDiv3d2, genDiv3d1,
   genU1MainAddSubOrder, genU1MainAddSubParen, genU1MainAddSubParenOrder,
   genU1MainMulDivOrder, genU1MainMulDivParen, genU1MainMulDivMix,
   genU1MainAddSubMulOrder, genU1MainAddSubMulParen, genU1MainAddSubMul,
   genU1MainAddSubDivOrder, genU1MainAddSubDivParen, genU1MainAddSubDiv,
   genU1MainMixOrder, genU1MainMixParen, genU1MainMix,
-  PDF_GENERATORS_U1,
 } from '../generators/g5-1/u1.js';
 
 import {
-  genU2PreMul, genU2PreDiv,
   genU2MainFactorConcept, genU2MainMultipleConcept,
   genU2MainCommonFactorConcept, genU2MainGcdData, genU2MainLcmData,
   genU2MainCommonMultipleConcept,
@@ -37,7 +37,6 @@ import {
 } from '../generators/g5-1/u3.js';
 
 import {
-  genU4PreCmp, genU4PreConv,
   genU4MainEquivFind, genU4MainEquivMake,
   genU4MainRedProcess, genU4MainRed,
   genU4MainLcdProcess, genU4MainLcd,
@@ -46,14 +45,12 @@ import {
 
 import {
   genU5PreAdd, genU5PreAddGe1, genU5PreSub, genU5PreMixedSub,
-  genU5PreMixedToImproperProcess, genU5PreMixedToImproper,
   genFracAddLt1, genFracAddGe1, genFracSub,
   genMixedAddNoCarry, genMixedAddCarry,
   genMixedSubNoBorrow, genMixedSubBorrow,
 } from '../generators/g5-1/u5.js';
 
 import {
-  genU6PreUnit, genU6PreLen,
   genU6MainPerimeter, genU6MainUnitSquare, genU6MainRect, genU6MainAreaUnit,
   genU6MainPara, genU6MainTri, genU6MainTrap, genU6MainRhombus, genU6MainMix,
 } from '../generators/g5-1/u6.js';
@@ -65,20 +62,20 @@ const GRADE_ID = 'g5-1';
 const u1 = defineUnit(GRADE_ID, 'u1', '자연수의 혼합계산', [
   진단지({ id: 'u1_pre_diagnostic' }),
   수준진단지({ id: 'u1_level_diagnostic' }),
-  선수학습({ kind: 'pdf', grid: 'standard', count: 20 }, [
-    학습지('두 자리 수 덧셈', genU1PreAdd2d, { id: 'u1_pre_add_2d', source: sheetRef('g2-1', 'u3_main_add_2d_vertical'), from: 'g2-1' }),
-    학습지('두 자리 수 뺄셈', genU1PreSub2d, { id: 'u1_pre_sub_2d', source: sheetRef('g2-1', 'u3_main_sub_2d_vertical'), from: 'g2-1' }),
-    학습지('두 자리 수 × 한 자리 수 (세로셈)', genU1PreMul2d1d, { id: 'u1_pre_mul_2d1d', source: sheetRef('g3-1', 'u4_main_mul_2d1d'), count: 15, from: 'g3-1' }),
-    학습지('두 자리 수 ÷ 한 자리 수 (세로셈)', genU1PreDiv2d1d, { id: 'u1_pre_div_2d1d', source: sheetRef('g3-2', 'u3_main_div_2d1d'), kind: 'html', count: 12, from: 'g3-2' }),
-    학습지('두 자리 수 ÷ 한 자리 수 (나머지 없음)', genU1PreDiv2d1dNoRem, { id: 'u1_pre_div_2d1d_norem', source: sheetRef('g3-2', 'u3_main_div_norem'), count: 12, from: 'g3-2' }),
-    학습지('두 자리 수 ÷ 한 자리 수 (나머지 있음)', genU1PreDiv2d1dRem, { id: 'u1_pre_div_2d1d_rem', source: sheetRef('g3-2', 'u3_main_div_rem'), count: 12, from: 'g3-2' }),
-    학습지('세 자리 수 덧셈', genU1PreAdd, { id: 'u1_pre_add', level: 0, source: sheetRef('g3-1', 'u1_main_add_3d'), count: 15, from: 'g3-1' }),
-    학습지('세 자리 수 뺄셈', genU1PreSub, { id: 'u1_pre_sub', level: 0, source: sheetRef('g3-1', 'u1_main_sub_3d'), count: 15, from: 'g3-1' }),
-    학습지('두 자리 수 × 두 자리 수 (세로셈)', genU1PreMul, { id: 'u1_pre_mul', level: 0, source: sheetRef('g3-2', 'u1_main_mul_2d2d'), count: 12, from: 'g3-2' }),
-    학습지('세 자리 수 × 두 자리 수 (세로셈)', genU1PreMul3x2, { id: 'u1_pre_mul_3x2', source: sheetRef('g4-1', 'u3_main_mul_3d2d'), count: 12, from: 'g4-1' }),
-    학습지('두 자리 수 나눗셈 (가로셈)', genU1PreDiv, { id: 'u1_pre_div', level: 0, source: sheetRef('g4-1', 'u3_main_div_2d_horiz'), kind: 'html', from: 'g4-1' }),
-    학습지('세 자리 수 ÷ 두 자리 수 (세로셈)', genDiv3d2, { id: 'u1_pre_div_3d2', source: sheetRef('g4-1', 'u3_main_div_3d2d'), grid: 'divgrid', count: 9, from: 'g4-1' }),
-    학습지('세 자리 수 ÷ 한 자리 수 (세로셈)', genDiv3d1, { id: 'u1_pre_div_3d1', source: sheetRef('g3-2', 'u3_main_div_3d1'), grid: 'divgrid', count: 9, from: 'g3-2' }),
+  선수학습({}, [
+    선수복제(g21, 'u3_main_add_2d_vertical', 'u1_pre_add_2d', { label: '두 자리 수 덧셈' }),
+    선수복제(g21, 'u3_main_sub_2d_vertical', 'u1_pre_sub_2d', { label: '두 자리 수 뺄셈' }),
+    선수복제(g31, 'u4_main_mul_2d1d', 'u1_pre_mul_2d1d', { label: '두 자리 수 × 한 자리 수 (세로셈)' }),
+    선수복제(g32, 'u3_main_div_2d1d', 'u1_pre_div_2d1d', { label: '두 자리 수 ÷ 한 자리 수 (세로셈)' }),
+    선수복제(g32, 'u3_main_div_norem', 'u1_pre_div_2d1d_norem', { label: '두 자리 수 ÷ 한 자리 수 (나머지 없음)' }),
+    선수복제(g32, 'u3_main_div_rem', 'u1_pre_div_2d1d_rem', { label: '두 자리 수 ÷ 한 자리 수 (나머지 있음)' }),
+    선수복제(g31, 'u1_main_add_3d', 'u1_pre_add', { label: '세 자리 수 덧셈', level: 0 }),
+    선수복제(g31, 'u1_main_sub_3d', 'u1_pre_sub', { label: '세 자리 수 뺄셈', level: 0 }),
+    선수복제(g32, 'u1_main_mul_2d2d', 'u1_pre_mul', { label: '두 자리 수 × 두 자리 수 (세로셈)', level: 0 }),
+    선수복제(g41, 'u3_main_mul_3d2d', 'u1_pre_mul_3x2', { label: '세 자리 수 × 두 자리 수 (세로셈)' }),
+    선수복제(g41, 'u3_main_div_2d_horiz', 'u1_pre_div', { label: '두 자리 수 나눗셈 (가로셈)', level: 0 }),
+    선수복제(g41, 'u3_main_div_3d2d', 'u1_pre_div_3d2', { label: '세 자리 수 ÷ 두 자리 수 (세로셈)' }),
+    선수복제(g32, 'u3_main_div_3d1', 'u1_pre_div_3d1', { label: '세 자리 수 ÷ 한 자리 수 (세로셈)' }),
   ]),
   차시('1차시 덧셈과 뺄셈이 섞여 있는 식 계산하기', { grid: 'standard', count: 20 }, [
     학습지('덧셈·뺄셈 혼합(순서)', T.horizontal, genU1MainAddSubOrder, {
@@ -229,9 +226,9 @@ const u1 = defineUnit(GRADE_ID, 'u1', '자연수의 혼합계산', [
 const u2 = defineUnit(GRADE_ID, 'u2', '약수와 배수', [
   진단지({ id: 'u2_pre_diagnostic' }),
   수준진단지({ id: 'u2_level_diagnostic' }),
-  선수학습({ grid: 'dense', count: 36 }, [
-    학습지('곱셈구구', genU2PreMul, { id: 'u2_pre_mul', level: 0, source: sheetRef('g2-2', 'u2_main_gugudan_basic'), from: 'g2-2', controls: { gugudanDan: true } }),
-    학습지('나눗셈 (한 자리 나누기)', genU2PreDiv, { id: 'u2_pre_div', level: 0, source: sheetRef('g3-1', 'u3_main_div_one_digit'), from: 'g3-1' }),
+  선수학습({}, [
+    선수복제(g22, 'u2_main_gugudan_basic', 'u2_pre_mul', { label: '곱셈구구', level: 0 }),
+    선수복제(g31, 'u3_main_div_one_digit', 'u2_pre_div', { level: 0 }),
   ]),
   차시('1차시 약수 이해하기', [
     학습지('약수 이해', genU2MainFactorConcept, {
@@ -293,9 +290,9 @@ const u3 = defineUnit(GRADE_ID, 'u3', '규칙과 대응', [
 const u4 = defineUnit(GRADE_ID, 'u4', '약분과 통분', [
   진단지({ id: 'u4_pre_diagnostic' }),
   수준진단지({ id: 'u4_level_diagnostic' }),
-  선수학습({ grid: 'practice', count: 15, from: 'g3-2' }, [
-    학습지('분모 같은 분수 크기 비교', genU4PreCmp, { id: 'u4_pre_cmp', level: 0, source: sheetRef('g3-2', 'u5_main_frac_cmp') }),
-    학습지('가분수 → 대분수 변환', genU4PreConv, { id: 'u4_pre_conv', level: 0, source: sheetRef('g3-2', 'u5_main_improper_to_mixed') }),
+  선수학습({}, [
+    선수복제(g32, 'u5_main_frac_cmp', 'u4_pre_cmp', { level: 0 }),
+    선수복제(g32, 'u5_main_improper_to_mixed', 'u4_pre_conv', { level: 0 }),
   ]),
   차시('1차시 크기가 같은 분수 알아보기', { grid: 'practice', count: 15 }, [
     학습지('크기가 같은 분수 찾기', T.equivFracChoice, genU4MainEquivFind, {
@@ -359,8 +356,8 @@ const u5 = defineUnit(GRADE_ID, 'u5', '분수의 덧셈과 뺄셈', [
     학습지('분모 같은 분수의 덧셈 (합이 1 이상)', genU5PreAddGe1, { id: 'u5_pre_add_ge1', level: 0, source: sheetRef('g4-2', 'u1_main_add_ge1'), from: 'g4-2' }),
     학습지('분모 같은 분수의 뺄셈', genU5PreSub, { id: 'u5_pre_sub', level: 0, source: sheetRef('g4-2', 'u1_main_sub'), from: 'g4-2' }),
     학습지('대분수 − 분수 (분모 같은)', genU5PreMixedSub, { id: 'u5_pre_mixed_sub', source: sheetRef('g4-2', 'u1_main_mixed_sub_frac'), from: 'g4-2' }),
-    학습지('대분수 → 가분수 (과정 연습)', genU5PreMixedToImproperProcess, { id: 'u5_pre_mixed_to_improper_process', source: sheetRef('g3-2', 'u5_main_mixed_to_improper_process'), grid: 'concept', count: 8, from: 'g3-2' }),
-    학습지('대분수 → 가분수', genU5PreMixedToImproper, { id: 'u5_pre_mixed_to_improper', level: 0, source: sheetRef('g3-2', 'u5_main_mixed_to_improper'), from: 'g3-2' }),
+    선수복제(g32, 'u5_main_mixed_to_improper_process', 'u5_pre_mixed_to_improper_process', { grid: 'concept', count: 8 }),
+    선수복제(g32, 'u5_main_mixed_to_improper', 'u5_pre_mixed_to_improper', { level: 0 }),
   ]),
   차시('1~2차시 (진분수)+(진분수) 계산하기', { controls: { fractionDifficulty: { stages: [1, 2, 3] } } }, [
     학습지('분모 다른 진분수의 덧셈 (합이 1 미만)', simpleCalc(T.fracLcdStep), genFracAddLt1, {
@@ -449,9 +446,9 @@ const u5 = defineUnit(GRADE_ID, 'u5', '분수의 덧셈과 뺄셈', [
 const u6 = defineUnit(GRADE_ID, 'u6', '다각형의 둘레와 넓이', [
   진단지({ id: 'u6_pre_diagnostic' }),
   수준진단지({ id: 'u6_level_diagnostic' }),
-  선수학습({ grid: 'standard', count: 20, from: 'g3-1' }, [
-    학습지('단위 변환 (cm, m, km)', genU6PreUnit, { id: 'u6_pre_unit', level: 0, source: sheetRef('g3-1', 'u5_main_unit_convert') }),
-    학습지('길이의 합과 차', genU6PreLen, { id: 'u6_pre_len', level: 0, source: sheetRef('g3-1', 'u5_main_len_sum_diff') }),
+  선수학습({}, [
+    선수복제(g31, 'u5_main_unit_convert', 'u6_pre_unit', { level: 0 }),
+    선수복제(g31, 'u5_main_len_sum_diff', 'u6_pre_len', { level: 0 }),
   ]),
   차시('1차시 다각형의 둘레 구하기', [
     학습지('다각형의 둘레', genU6MainPerimeter, {
@@ -526,22 +523,3 @@ export const meta = {
 };
 
 export const entries = [...u1, ...u2, ...u3, ...u4, ...u5, ...u6];
-
-/* ── PDF 매핑 (5-1 전용) ── */
-
-export const pdfMap = {
-  'g5-1_u1_pre_add_2d': 'add_2d',
-  'g5-1_u1_pre_add': 'add_3d',
-  'g5-1_u1_pre_sub_2d': 'sub_2d',
-  'g5-1_u1_pre_sub': 'sub_3d',
-  'g5-1_u1_pre_mul_2d1d': 'mul_2d1d',
-  'g5-1_u1_pre_mul': 'mul_2d2d',
-  'g5-1_u1_pre_mul_3x2': 'mul_3d2d',
-  'g5-1_u1_pre_div_2d1d': 'div_2d1d',
-  'g5-1_u1_pre_div_2d1d_norem': 'div_2d1d_norem',
-  'g5-1_u1_pre_div_2d1d_rem': 'div_2d1d_rem',
-  'g5-1_u1_pre_div_3d1': 'div_3d1d',
-  'g5-1_u1_pre_div_3d2': 'div_3d2d',
-};
-
-export const pdfGenerators = { ...PDF_GENERATORS_U1 };

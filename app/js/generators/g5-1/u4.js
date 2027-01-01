@@ -4,24 +4,6 @@ import { rand, randChoice, shuffled, gcd, lcm, lcdFracLimitsForStage, relatedDen
 import { fracD, mixedD, numBlank, symBlank, fracBlank, mixedBlank } from '../../helpers.js';
 import { htmlProblem } from '../../templates.js';
 
-export function genU4PreCmp() {
-  const den = rand(5, 12);
-  let a, b;
-  do { a = rand(1, den - 1); b = rand(1, den - 1); } while (a === b);
-  return htmlProblem('frac-row', `${fracD(a, den)} ${symBlank(a > b ? '>' : '<')} ${fracD(b, den)}`);
-}
-
-export function genU4PreConv() {
-  const den = rand(2, 7), whole = rand(1, 3), rem = rand(1, den - 1);
-  return htmlProblem('frac-row', `${fracD((whole * den) + rem, den)} <span class="eq-txt">=</span> ${mixedBlank(whole, rem, den)}`);
-}
-
-export function genU4PreImproperToMixedProcess() {
-  const den = rand(2, 7), whole = rand(1, 3), rem = rand(1, den - 1);
-  const improper = (whole * den) + rem;
-  return htmlProblem('concept-layout', `<div class="concept-card"><div class="concept-answer">${fracD(improper, den)} <span class="eq-txt">=</span> ${mixedBlank(whole, rem, den)}</div><div class="lcd-process-row">${numBlank(improper)} \u00f7 ${numBlank(den)} <span class="eq-txt">=</span> ${numBlank(whole)} \u2026 ${numBlank(rem)}</div></div>`);
-}
-
 /**
  * 크기가 같은 분수 찾기 — 보기 4개 중 크기가 같은 것은 꼭 1개 (답이 하나로 정해짐).
  * 틀린 보기는 학생이 자주 하는 실수에서 만든다:

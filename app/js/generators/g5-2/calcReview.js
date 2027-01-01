@@ -12,7 +12,8 @@
  * showRem: 정답 보기에서 나눗셈 맨 아랫줄에 나머지(없으면 0)를 표시.
  */
 
-import { rand, pickBalanced } from '../../utils.js';
+import { rand } from '../../utils.js';
+import { pickBalanced } from '../../sheet-context.js';
 
 /* ── (두 자리 수) × (두 자리 수) ──
    곱하는 수의 일의 자리가 0이면 첫 부분곱이 0 한 줄이 되어 빼고 출제. */
@@ -49,10 +50,3 @@ export function genG52CalcDiv3d2d(_ctx, problemIndex) {
   do { dvsr = rand(11, 49); } while (dvsr % 10 === 0);
   return makeDivision(dvsr, withRem);
 }
-
-/* 세로셈 격자 렌더러용 (opType → generator). renderers.js 가 (문항 번호) 를 넘긴다. */
-export const PDF_GENERATORS_CALC_REVIEW = {
-  mul_2d2d_full: () => genG52CalcMul2d2d(),
-  div_3d1d_mixrem: (problemIndex) => genG52CalcDiv3d1d({}, problemIndex),
-  div_3d2d_mixrem: (problemIndex) => genG52CalcDiv3d2d({}, problemIndex),
-};

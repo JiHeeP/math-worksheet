@@ -4,7 +4,8 @@
  * 4학년 2학기 3단원 — 소수의 덧셈과 뺄셈
  */
 
-import { rand, pickBalanced } from '../../utils.js';
+import { rand } from '../../utils.js';
+import { pickBalanced } from '../../sheet-context.js';
 import { numBlank, fracD } from '../../helpers.js';
 import { horizProblem, conceptProblem } from '../../templates.js';
 

@@ -4,50 +4,6 @@ import { clamp } from './utils.js';
 
 export const SHEET_GRID_BOUNDS = { width: 172, height: 238 };
 
-export const PDF_LAYOUTS = {
-  add_2d:   { type: 'addsub', minCols: 2, maxCols: 4, maxRows: 5, targetCellAspect: 0.7, minCellWidth: 28, minCellHeight: 35, baseGap: [12, 8] },
-  add_3d:   { type: 'addsub', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 35, baseGap: [12, 8] },
-  sub_2d:   { type: 'addsub', minCols: 2, maxCols: 4, maxRows: 5, targetCellAspect: 0.7, minCellWidth: 28, minCellHeight: 35, baseGap: [12, 8] },
-  sub_3d:   { type: 'addsub', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 35, baseGap: [12, 8] },
-  mul_2d1d: { type: 'mul_s',  minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.68, minCellWidth: 32, minCellHeight: 36, baseGap: [12, 8] },
-  mul_2d2d: { type: 'mul_l',  minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.62, minCellWidth: 34, minCellHeight: 48, baseGap: [10, 8] },
-  mul_2d2d_hard: { type: 'mul_l', minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.62, minCellWidth: 34, minCellHeight: 48, baseGap: [10, 8] },
-  mul_3d2d: { type: 'mul_l',  minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.58, minCellWidth: 36, minCellHeight: 48, baseGap: [10, 8] },
-  div_2d1d: { type: 'div',    minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.72, minCellWidth: 38, minCellHeight: 48, baseGap: [10, 8] },
-  div_2d1d_norem: { type: 'div', minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.72, minCellWidth: 38, minCellHeight: 48, baseGap: [10, 8] },
-  div_2d1d_rem: { type: 'div', minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.72, minCellWidth: 38, minCellHeight: 48, baseGap: [10, 8] },
-  div_3d1d: { type: 'div',    minCols: 2, maxCols: 3, maxRows: 3, targetCellAspect: 0.78, minCellWidth: 40, minCellHeight: 58, baseGap: [10, 8] },
-  div_3d2d: { type: 'div',    minCols: 2, maxCols: 3, maxRows: 3, targetCellAspect: 0.78, minCellWidth: 42, minCellHeight: 58, baseGap: [10, 8] },
-  // 5-2 곱셈과 나눗셈 총연습
-  mul_2d2d_full:   { type: 'mul_l', minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.62, minCellWidth: 34, minCellHeight: 48, baseGap: [10, 8] },
-  // 나머지 있음·없음 반반이 정확하도록 짝수: 세 자리÷한 자리 2열×3행(6), 세 자리÷두 자리 2열×4행(8)
-  div_3d1d_mixrem: { type: 'div',   minCols: 2, maxCols: 2, maxRows: 3, targetCellAspect: 0.78, minCellWidth: 40, minCellHeight: 58, baseGap: [10, 8] },
-  div_3d2d_mixrem: { type: 'div',   minCols: 2, maxCols: 2, maxRows: 4, targetCellAspect: 0.78, minCellWidth: 42, minCellHeight: 58, baseGap: [10, 8] },
-  // 3-1 세 자리 수 덧셈·뺄셈 단계별 (받아올림·받아내림 횟수)
-  add_3d_c0:   { type: 'addsub', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 35, baseGap: [12, 8] },
-  add_3d_c1:   { type: 'addsub', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 35, baseGap: [12, 8] },
-  add_3d_c2:   { type: 'addsub', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 35, baseGap: [12, 8] },
-  add_3d_c3:   { type: 'addsub', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 35, baseGap: [12, 8] },
-  sub_3d_b0:   { type: 'addsub', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 35, baseGap: [12, 8] },
-  sub_3d_b1:   { type: 'addsub', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 35, baseGap: [12, 8] },
-  sub_3d_b2:   { type: 'addsub', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 35, baseGap: [12, 8] },
-  sub_3d_zero: { type: 'addsub', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 35, baseGap: [12, 8] },
-  // 3-2 (세 자리 수) × (한 자리 수) 올림 단계별
-  mul_3d1d_c0: { type: 'mul_s', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 36, baseGap: [12, 8] },
-  mul_3d1d_c1: { type: 'mul_s', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 36, baseGap: [12, 8] },
-  mul_3d1d_cn: { type: 'mul_s', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 36, baseGap: [12, 8] },
-  // 3-2 (몇십)÷(몇), (몇십몇)÷(몇) 내림·나머지 단계별
-  div_tens_1d:     { type: 'div', minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.72, minCellWidth: 38, minCellHeight: 48, baseGap: [10, 8] },
-  div_2d1d_nb:     { type: 'div', minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.72, minCellWidth: 38, minCellHeight: 48, baseGap: [10, 8] },
-  div_2d1d_b:      { type: 'div', minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.72, minCellWidth: 38, minCellHeight: 48, baseGap: [10, 8] },
-  div_2d1d_nb_rem: { type: 'div', minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.72, minCellWidth: 38, minCellHeight: 48, baseGap: [10, 8] },
-  div_2d1d_b_rem:  { type: 'div', minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.72, minCellWidth: 38, minCellHeight: 48, baseGap: [10, 8] },
-  // 4-1 (세 자리 수)×(몇십), 몇십·몇십몇으로 나누기 (몫 한 자리)
-  mul_3d_tens:  { type: 'mul_s', minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.62, minCellWidth: 34, minCellHeight: 36, baseGap: [12, 8] },
-  div_by_tens:  { type: 'div', minCols: 2, maxCols: 3, maxRows: 3, targetCellAspect: 0.78, minCellWidth: 42, minCellHeight: 58, baseGap: [10, 8] },
-  div_by_2d_q1: { type: 'div', minCols: 2, maxCols: 3, maxRows: 3, targetCellAspect: 0.78, minCellWidth: 42, minCellHeight: 58, baseGap: [10, 8] },
-};
-
 export const GRID_LAYOUTS = {
   standard: { minCols: 2, maxCols: 4, maxRows: 5, targetCellAspect: 1.45, minCellWidth: 48, minCellHeight: 26, widthPriority: 1.2, baseGap: [12, 8] },
   practice: { minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 1.32, minCellWidth: 52, minCellHeight: 28, widthPriority: 1.25, baseGap: [12, 8] },
@@ -59,24 +15,33 @@ export const GRID_LAYOUTS = {
   single:   { minCols: 1, maxCols: 1, maxRows: 4, targetCellAspect: 2.6, minCellWidth: 120, minCellHeight: 48, widthPriority: 2, baseGap: [10, 12] },
 };
 
-/* ── 학습지별 배치 프리셋 ──
-   카탈로그의 학습지 옵션 `layout` 으로 지정한다 (2026-11-19, 예전 ID 목록 11묶음을 대체).
-     학습지('…', gen, { id: 'u5_main_add', layout: 'oneCol' })
-     학습지('…', gen, { id: '…', layout: { preset: 'oneColRows', rows: 6 } })
-   문항 수를 2·4의 배수로 맞춰야 하는 섞기 학습지는 { …, countMultiple: 2 } 를 함께 쓴다.
+/* ── 세로셈 격자(구 PDF 격자) 배치 치수 ── */
+const PDF_GRID_PRESETS = {
+  pdfAdd2d:      { minCols: 2, maxCols: 4, maxRows: 5, targetCellAspect: 0.70, minCellWidth: 28, minCellHeight: 35, baseGap: [12, 8] },
+  pdfAdd3d:      { minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 35, baseGap: [12, 8] },
+  pdfMul2d1d:    { minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.68, minCellWidth: 32, minCellHeight: 36, baseGap: [12, 8] },
+  pdfMul3d1d:    { minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.66, minCellWidth: 32, minCellHeight: 36, baseGap: [12, 8] },
+  pdfMul3dTens:  { minCols: 2, maxCols: 3, maxRows: 5, targetCellAspect: 0.62, minCellWidth: 34, minCellHeight: 36, baseGap: [12, 8] },
+  pdfMul2d2d:    { minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.62, minCellWidth: 34, minCellHeight: 48, baseGap: [10, 8] },
+  pdfMul3d2d:    { minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.58, minCellWidth: 36, minCellHeight: 48, baseGap: [10, 8] },
+  pdfDiv2d1d:    { minCols: 2, maxCols: 3, maxRows: 4, targetCellAspect: 0.72, minCellWidth: 38, minCellHeight: 48, baseGap: [10, 8] },
+  pdfDiv3d1d:    { minCols: 2, maxCols: 3, maxRows: 3, targetCellAspect: 0.78, minCellWidth: 40, minCellHeight: 58, baseGap: [10, 8] },
+  pdfDiv3d2d:    { minCols: 2, maxCols: 3, maxRows: 3, targetCellAspect: 0.78, minCellWidth: 42, minCellHeight: 58, baseGap: [10, 8] },
+  // 나머지 있음·없음 반반이 정확하도록 짝수 배치
+  pdfDiv3d1d2Col: { minCols: 2, maxCols: 2, maxRows: 3, targetCellAspect: 0.78, minCellWidth: 40, minCellHeight: 58, baseGap: [10, 8] },
+  pdfDiv3d2d2Col: { minCols: 2, maxCols: 2, maxRows: 4, targetCellAspect: 0.78, minCellWidth: 42, minCellHeight: 58, baseGap: [10, 8] },
+};
 
-   twoColAtNormalFont : 글자 '보통' 이하 2열(풀이 줄 세로로 쌓기), '크게' 이상 1열 한 줄 풀이
-   splitWriteBox      : 가로셈 + 가르기 쓰기 칸, 2열 8행
-   twoCol             : 2열 고정 (긴 과정 연습)
-   mixedSeparate      : 대분수 자연수·분수 따로 계산, 2열 3행
-   oneCol             : 1열 6행 (단계 풀이 한 줄)
-   oneColRows         : 1열, 행 수 지정 (rows)
-   fracTwoCol         : 분수 2열 8행
-   threePlusHoriz     : 세 수 이상 가로식, 2열 */
+/* ── 학습지별 배치 프리셋 ──
+   카탈로그의 학습지 옵션 `layout` 으로 지정한다.
+     학습지('…', T.xxx, gen, { id: '…', layout: 'oneCol' })
+     학습지('…', T.xxx, gen, { id: '…', layout: { preset: 'oneColRows', rows: 6 } })
+   문항 수를 2·4의 배수로 맞춰야 하는 섞기 학습지는 { …, countMultiple: 2 } 를 함께 쓴다. */
 
 export const LAYOUT_PRESETS = [
   'twoColAtNormalFont', 'splitWriteBox', 'twoCol', 'mixedSeparate',
   'oneCol', 'oneColRows', 'fracTwoCol', 'threePlusHoriz',
+  ...Object.keys(PDF_GRID_PRESETS),
 ];
 
 export function getLayoutSpec(item) {
@@ -90,6 +55,10 @@ export function getHtmlLayoutConfig(item, fontScale = 1) {
   if (!base) return null;
   const spec = getLayoutSpec(item);
   if (!spec || !spec.preset) return base;
+
+  if (PDF_GRID_PRESETS[spec.preset]) {
+    return PDF_GRID_PRESETS[spec.preset];
+  }
 
   switch (spec.preset) {
     case 'twoColAtNormalFont':
@@ -211,7 +180,7 @@ export function resolveGridLayout(config, count, fontScale = 1) {
     const heightFit = cellHeight / requiredHeight;
     const preferredCols = clamp(
       Math.round(config.maxCols * Math.pow(fullness, 0.35) - ((scale - 1) * (config.widthPriority || 0))),
-      minCols, maxCols
+      minCols, maxCols,
     );
     let score = 100;
     score -= Math.abs(cellAspect - (config.targetCellAspect || 1)) * 18;

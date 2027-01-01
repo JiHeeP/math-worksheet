@@ -92,15 +92,3 @@ export function genG31U1Estimate3d(_ctx, problemIndex = rand(1, 2)) {
     if (a > b && ra > rb) return estimateProblem(a, '−', b, ra, rb, ra - rb);
   }
 }
-
-/* 세로셈 격자 렌더러용 (opType → generator) */
-export const PDF_GENERATORS_G31_U1 = {
-  add_3d_c0: () => genG31U1Add3dNoCarry(),
-  add_3d_c1: () => genG31U1Add3dCarry1(),
-  add_3d_c2: () => genG31U1Add3dCarry2(),
-  add_3d_c3: () => genG31U1Add3dCarry3(),
-  sub_3d_b0: () => genG31U1Sub3dNoBorrow(),
-  sub_3d_b1: () => genG31U1Sub3dBorrow1(),
-  sub_3d_b2: () => genG31U1Sub3dBorrow2(),
-  sub_3d_zero: () => genG31U1Sub3dZeroBorrow(),
-};

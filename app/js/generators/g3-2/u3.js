@@ -11,7 +11,8 @@
  * 세로셈 격자(renderers.js renderPdfDiv) 데이터 { dvsr, dvnd, quot, rem, showRem } 만 반환.
  */
 
-import { rand, pickBalanced } from '../../utils.js';
+import { rand } from '../../utils.js';
+import { pickBalanced } from '../../sheet-context.js';
 import { numBlank } from '../../helpers.js';
 import { htmlProblem } from '../../templates.js';
 
@@ -72,11 +73,3 @@ export function genG32U3DivCheck() {
     return p;
   }
 }
-
-export const PDF_GENERATORS_G32_U3 = {
-  div_tens_1d: (i) => genG32U3DivTens({}, i),
-  div_2d1d_nb: () => genG32U3Div2d1dNoBringNoRem(),
-  div_2d1d_b: () => genG32U3Div2d1dBringNoRem(),
-  div_2d1d_nb_rem: () => genG32U3Div2d1dNoBringRem(),
-  div_2d1d_b_rem: () => genG32U3Div2d1dBringRem(),
-};

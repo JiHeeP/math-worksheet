@@ -7,21 +7,6 @@ import {
 } from '../../helpers.js';
 import { horizProblem, shapeProblem } from '../../templates.js';
 
-export function genU6PreUnit() {
-  const type = rand(1, 4);
-  if (type === 1) { const m = rand(1, 9); return horizProblem(`${m} m`, numBlank(m * 100, 'cm')); }
-  if (type === 2) { const c = rand(1, 9) * 100; return horizProblem(`${c} cm`, numBlank(c / 100, 'm')); }
-  if (type === 3) { const km = rand(1, 5); return horizProblem(`${km} km`, numBlank(km * 1000, 'm')); }
-  const m = rand(1, 5) * 1000; return horizProblem(`${m} m`, numBlank(m / 1000, 'km'));
-}
-
-export function genU6PreLen() {
-  const a = rand(10, 90), b = rand(10, 90);
-  if (rand(1, 2) === 1) return horizProblem(`${a} cm + ${b} cm`, numBlank(a + b, 'cm'));
-  const big = Math.max(a, b), small = Math.min(a, b);
-  return horizProblem(`${big} cm \u2212 ${small} cm`, numBlank(big - small, 'cm'));
-}
-
 export function genU6MainPerimeter(_context = {}, problemIndex = 1) {
   const shapeIndex = (Math.max(1, Number(problemIndex) || 1) - 1) % 3;
   if (shapeIndex === 0) {

@@ -17,7 +17,8 @@
  *   모든 답은 자연수 (곱셈만 사용 — 음수·0·소수 결과 없음)
  */
 
-import { rand, pickBalanced } from '../../utils.js';
+import { rand } from '../../utils.js';
+import { pickBalanced } from '../../sheet-context.js';
 import { numBlank } from '../../helpers.js';
 import { htmlProblem, horizProblem } from '../../templates.js';
 import { mulCarryCount, roundToUnit } from '../calc-steps.js';
@@ -114,9 +115,3 @@ export function genG32U1MulEstimate() {
     return withKeys(p, [`${a}x${b}`]);
   }
 }
-
-export const PDF_GENERATORS_G32_U1 = {
-  mul_3d1d_c0: () => genG32U1Mul3d1dNoCarry(),
-  mul_3d1d_c1: () => genG32U1Mul3d1dCarry1(),
-  mul_3d1d_cn: () => genG32U1Mul3d1dCarryMany(),
-};

@@ -10,7 +10,8 @@
  * 두 짝만 약분하면 답이 바로 기약분수가 된다.
  */
 
-import { rand, randChoice, gcd, pickBalanced } from '../../utils.js';
+import { rand, randChoice, gcd } from '../../utils.js';
+import { pickBalanced } from '../../sheet-context.js';
 
 /* 약분과 곱셈에 집중하도록 다른 학습지보다 작은 수를 쓴다. */
 const LIMITS = {

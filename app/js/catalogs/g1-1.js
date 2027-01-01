@@ -11,7 +11,7 @@
  * 미구현: 2단원 여러가지모양, 4단원 비교하기
  */
 
-import { defineUnit, 차시, 학습지 } from '../catalog.js';
+import { defineUnit, 차시, 학습지 } from '../catalog-builder.js';
 
 import {
   genG11U1CountTo9, genG11U1NumberOrder, genG11U1CompareTo9,
@@ -70,6 +70,3 @@ export const meta = {
 };
 
 export const entries = [...u1, ...u3, ...u5];
-
-export const pdfMap = {};
-export const pdfGenerators = {};

@@ -11,7 +11,7 @@
  *         6단원 직육면체의 겉넓이와 부피
  */
 
-import { defineUnit, 진단지, 선수학습, 선수복제, 차시, 학습지, unitRef } from '../catalog.js';
+import { defineUnit, 진단지, 선수학습, 선수복제, 차시, 학습지, unitRef } from '../catalog-builder.js';
 import { T } from '../templates.js';
 
 import {
@@ -119,6 +119,3 @@ export const meta = {
 };
 
 export const entries = [...u1, ...u3];
-
-export const pdfMap = {};
-export const pdfGenerators = {};

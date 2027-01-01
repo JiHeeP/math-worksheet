@@ -56,16 +56,6 @@ export function genU5PreMixedSub(ctx = {}) {
   return htmlProblem('frac-row', `${wn === 0 ? w : mixedD(w, wn, d)} <span class="op-txt">\u2212</span> ${fracD(b, d)} <span class="eq-txt">=</span> ${formulaResultHtml(totalNum - b, d)}`);
 }
 
-export function genU5PreMixedToImproperProcess(ctx = {}) {
-  const d = pickDenominator(ctx, 2), w = rand(1, 4), n = rand(1, d - 1), imp = w * d + n;
-  return htmlProblem('concept-layout', `<div class="concept-card"><div class="concept-answer">${mixedD(w, n, d)} <span class="eq-txt">=</span> ${fracD(`${numBlank(w)} \u00d7 ${numBlank(d)} + ${numBlank(n)}`, d)} <span class="eq-txt">=</span> ${fracBlank(imp, d)}</div></div>`);
-}
-
-export function genU5PreMixedToImproper(ctx = {}) {
-  const d = pickDenominator(ctx, 2), w = rand(1, 4), n = rand(1, d - 1), imp = w * d + n;
-  return htmlProblem('frac-row', `${mixedD(w, n, d)} <span class="eq-txt">=</span> ${fracBlank(imp, d)}`);
-}
-
 /* ── 본단원: 템플릿용 순수 데이터 제너레이터 ── */
 
 export function genFracAddLt1(ctx = {}) {

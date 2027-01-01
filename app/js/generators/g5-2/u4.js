@@ -11,7 +11,8 @@
  *   workRows   : 선 아래 부분곱 줄 수 (학생이 실제로 쓰는 줄 수와 같게 — workRowsFor 참고)
  */
 
-import { rand, pickBalanced } from '../../utils.js';
+import { rand } from '../../utils.js';
+import { pickBalanced } from '../../sheet-context.js';
 import { numBlank } from '../../helpers.js';
 import { htmlProblem, horizProblem } from '../../templates.js';
 
